@@ -1,7 +1,29 @@
 
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import { SiteDataProvider } from '@/lib/cms-store';
 import './globals.css';
+
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const notoSansBengali = localFont({
+  src: './fonts/noto-sans-bengali.woff2',
+  variable: '--font-bengali',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const notoNaskhArabic = localFont({
+  src: './fonts/noto-naskh-arabic.woff2',
+  variable: '--font-arabic',
+  weight: '400 700',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Mahadush Shaikh Idris Al-Islami — Islamic Education & Modern Academic Excellence',
@@ -29,11 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      style={{
-        '--font-inter': 'Arial, Helvetica, sans-serif',
-        '--font-bengali': '"Noto Sans Bengali", "Nirmala UI", sans-serif',
-        '--font-arabic': '"Noto Naskh Arabic", "Traditional Arabic", serif',
-      } as React.CSSProperties}
+      className={`${inter.variable} ${notoSansBengali.variable} ${notoNaskhArabic.variable}`}
     >
       <body
         suppressHydrationWarning
