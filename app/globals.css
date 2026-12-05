@@ -1,12 +1,9 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
-
 @import "tailwindcss";
 
 @layer base {
   :root {
-    --font-inter: 'Inter', sans-serif;
-    --font-jakarta: 'Inter', sans-serif;
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-jakarta: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --font-bengali: 'Noto Sans Bengali', sans-serif;
     --font-arabic: 'Noto Naskh Arabic', serif;
@@ -108,4 +105,3 @@
     overflow: visible !important;
   }
 }
-
