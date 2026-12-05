@@ -1,13 +1,18 @@
-@import "tailwindcss";
 
 @layer base {
   :root {
-    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-jakarta: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --font-bengali: 'Noto Sans Bengali', sans-serif;
-    --font-arabic: 'Noto Naskh Arabic', serif;
   }
+
+  html,
+  body {
+    background-color: #F8FAF8;
+    color: #1F2937;
+    font-family: var(--font-inter), var(--font-bengali), var(--font-arabic), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
 
   html,
   body {
