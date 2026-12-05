@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-jakarta: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-bengali: 'Noto Sans Bengali', sans-serif;
+    --font-arabic: 'Noto Naskh Arabic', serif;
+  }
+
+  html,
+  body {
+    background-color: #F8FAF8;
+    color: #1F2937;
+    font-family: var(--font-inter), var(--font-bengali), var(--font-arabic), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-bengali {
+  font-family: var(--font-bengali), var(--font-inter), sans-serif;
+  line-height: 1.7;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), serif;
+  line-height: 1.85;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-shell {
+  font-family: var(--font-jakarta, var(--font-inter)), var(--font-bengali), var(--font-arabic), sans-serif;
+}
+
+.portal-shell .font-mono-tabular {
+  font-family: var(--font-mono, ui-monospace), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes heroNoticeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.hero-notice-marquee {
+  animation: heroNoticeScroll var(--notice-scroll-duration, 20s) linear infinite;
+  will-change: transform;
+}
+
+.hero-notice-viewport:hover .hero-notice-marquee,
+.hero-notice-viewport:focus-within .hero-notice-marquee,
+.hero-notice-marquee[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-notice-marquee {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-voucher-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .print-voucher-dialog {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .print-voucher-sheet {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+}

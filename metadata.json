@@ -1,0 +1,6 @@
+{
+  "name": "Madrasatus Sunnah",
+  "description": "Madrasatus Sunnah — Institutional Madrasa Management System (LMS & ERP)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

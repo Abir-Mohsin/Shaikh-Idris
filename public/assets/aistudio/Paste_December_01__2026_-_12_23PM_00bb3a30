@@ -1,0 +1,1940 @@
+# MADRASATUS SUNNAH
+# SYSTEM BLUEPRINT & TECHNICAL SPECIFICATION
+
+**Project:** Madrasatus Sunnah Admin Portal  
+**System Type:** Integrated Madrasa ERP + LMS + Institutional Management  
+**Project Scope:** Full Ecosystem  
+**Development Priority:** Core ERP First  
+**Backend Strategy:** Technology Evaluation → PostgreSQL-based Architecture  
+**Document Version:** 1.0  
+**Status:** Proposed Master Blueprint  
+**Date:** 01 December 2026
+
+---
+
+# PART 01 — PROJECT VISION & OBJECTIVES
+
+## 1.1 Project Vision
+
+Madrasatus Sunnah-এর সকল প্রশাসনিক, একাডেমিক, আর্থিক, আবাসিক ও যোগাযোগ কার্যক্রম একটি কেন্দ্রীয় ডিজিটাল ব্যবস্থাপনা প্ল্যাটফর্মের অধীনে পরিচালনা করা।
+
+সিস্টেমটি শুধু তথ্য সংরক্ষণের জায়গা হবে না; বরং প্রতিষ্ঠানের প্রতিটি কার্যক্রমের জন্য একটি সমন্বিত Operational Management System হিসেবে কাজ করবে।
+
+## 1.2 Primary Objectives
+
+1. সকল তথ্য কেন্দ্রীয় ডেটাবেসে সংরক্ষণ।
+2. শিক্ষার্থী, শিক্ষক ও কর্মচারীদের পূর্ণাঙ্গ ডিজিটাল প্রোফাইল তৈরি।
+3. Admission থেকে Graduation পর্যন্ত Student Lifecycle Management।
+4. Academic, Attendance, Examination ও LMS Integration।
+5. Double-entry ভিত্তিক পূর্ণাঙ্গ Accounting System।
+6. HR, Payroll, Hostel ও Inventory Management।
+7. Role-based Access Control এবং Approval Workflow।
+8. Teacher, Student ও Guardian-এর পৃথক পোর্টাল।
+9. Public Website ও Admin Portal-এর মধ্যে স্বয়ংক্রিয় তথ্য আদান-প্রদান।
+10. রিপোর্ট, বিশ্লেষণ ও সিদ্ধান্ত গ্রহণে নির্ভরযোগ্য তথ্য সরবরাহ।
+
+## 1.3 Core Principles
+
+- Single Source of Truth
+- Modular Architecture
+- Database-driven System
+- Role-based Access Control
+- Workflow-based Operations
+- Auditability
+- Data Integrity
+- Automation
+- Mobile-first Responsive Design
+- Scalability
+
+---
+
+# PART 02 — SYSTEM ARCHITECTURE
+
+## 2.1 Proposed Architecture
+
+```text
+                MADRASATUS SUNNAH
+                       |
+              CENTRAL BACKEND
+                       |
+              Authentication
+                       |
+                API / Services
+                       |
+              PostgreSQL Database
+                       |
+       --------------------------------
+       |              |               |
+   Admin Portal   Teacher Portal  Student Portal
+       |              |               |
+   Accounts        Attendance       Learning
+   Admissions      Marks Entry      Results
+   Academics       Class Routine    Assignments
+   HR              LMS             Progress
+   Hostel
+   Inventory
+       |
+   Guardian Portal
+       |
+   Child Progress / Fees / Results
+
+       |
+   Public Website & CMS
+       |
+   Admissions / Notices / Results
+```
+
+সব পোর্টাল একই কেন্দ্রীয় ডেটাবেসের সঙ্গে যুক্ত থাকবে। তবে প্রতিটি পোর্টালের অনুমতি, তথ্য প্রদর্শন ও কার্যক্রম আলাদা হবে।
+
+## 2.2 Recommended Technology Stack
+
+| Layer | Recommended Technology |
+|---|---|
+| Frontend | Next.js |
+| Language | TypeScript |
+| UI | Tailwind CSS |
+| Component System | Reusable Component Architecture |
+| Database | PostgreSQL |
+| Backend | Supabase |
+| Authentication | Supabase Auth |
+| Database Access | Server-side Services / Supabase Client |
+| File Storage | Supabase Storage |
+| API | Next.js Route Handlers |
+| Validation | Zod |
+| Forms | React Hook Form |
+| Data Fetching | TanStack Query |
+| Charts | Recharts |
+| PDF Generation | Server-side PDF Generation |
+| Deployment | Vercel / Compatible Next.js Hosting |
+| Version Control | GitHub |
+| Testing | Vitest + Playwright |
+
+### 2.3 কেন Supabase + PostgreSQL?
+
+এই প্রকল্পে অনেক Relational Data রয়েছে।
+
+উদাহরণ:
+
+- একজন শিক্ষার্থী একটি Academic Session-এ একটি নির্দিষ্ট Class-এ Enrolled থাকবে।
+- একজন শিক্ষার্থীর একাধিক Fee Invoice থাকবে।
+- একটি Invoice-এর একাধিক Payment হতে পারে।
+- প্রতিটি Payment-এর সঙ্গে Accounting Voucher যুক্ত থাকবে।
+- একজন শিক্ষক একাধিক Class ও Subject পরিচালনা করতে পারবেন।
+- একটি পরীক্ষার অধীনে একাধিক Subject ও Student-এর Result থাকবে।
+
+PostgreSQL Foreign Key, Transaction, Constraints এবং SQL Reporting-এর মাধ্যমে এই সম্পর্কগুলো নির্ভরযোগ্যভাবে পরিচালনা করতে পারবে।
+
+Supabase অতিরিক্তভাবে Authentication, Storage, Database API ও Realtime সুবিধা দেয়।
+
+### 2.4 Backend Evaluation Criteria
+
+চূড়ান্ত সিদ্ধান্তের আগে বর্তমান কোড ও নিচের বিষয়গুলো পরীক্ষা করতে হবে:
+
+1. বর্তমান Firebase Authentication নির্ভরতা।
+2. Firestore Collection ও Data Structure।
+3. Firebase Storage ব্যবহার।
+4. বর্তমান CMS ও Public Website-এর Integration।
+5. Hosting এবং Deployment Architecture।
+6. মাসিক Hosting ও Database Cost।
+7. Backup, Restore ও Migration সুবিধা।
+
+**Decision Rule:** যদি প্রকল্পের উল্লেখযোগ্য অংশ Firebase-নির্ভর হয় এবং কার্যকরভাবে PostgreSQL-এ স্থানান্তরের খরচ বেশি হয়, তাহলে Firebase-ভিত্তিক বিকল্পও মূল্যায়ন করতে হবে। শুধু প্রযুক্তি পরিবর্তনের জন্য বর্তমান কার্যকর ফিচার নষ্ট করা যাবে না।
+
+---
+
+# PART 03 — COMPLETE MODULE ARCHITECTURE
+
+সিস্টেমটি ৮টি প্রধান বিভাগে সাজানো হবে।
+
+## 3.1 Dashboard & Overview
+
+### Features
+
+- Total Students
+- Active Students
+- Total Teachers & Staff
+- Department-wise Students
+- Today's Attendance
+- Pending Admissions
+- Monthly Fee Collection
+- Outstanding Fees
+- Monthly Expenses
+- Cash & Bank Balance
+- Upcoming Examinations
+- Recent Activities
+- Pending Approvals
+- Institutional Alerts
+
+### Role-based Dashboard
+
+| Role | Dashboard Priority |
+|---|---|
+| Super Admin | Overall Institutional Overview |
+| Principal | Academic + Finance + Administration |
+| Admin Officer | Students + Admissions + Operations |
+| Academic Coordinator | Classes + Attendance + Exams |
+| Accounts Officer | Income + Expenses + Receivables |
+| HR Officer | Staff + Attendance + Payroll |
+| Hostel Manager | Occupancy + Students + Facilities |
+| Teacher | Assigned Classes + Attendance + Tasks |
+
+Dashboard-এর সব তথ্য Live Database Query বা সঠিকভাবে গণনা করা Aggregated Data থেকে আসবে। Hardcoded KPI নিষিদ্ধ।
+
+## 3.2 Student Management
+
+### A. Student Directory
+
+- Student ID
+- Search by Name / Bengali Name / ID / Phone
+- Department Filter
+- Program Filter
+- Class Filter
+- Academic Session Filter
+- Campus Filter
+- Student Status
+- Advanced Sorting
+- Pagination
+- Bulk Actions
+- CSV / Excel Export
+
+### B. Student Profile — Student 360°
+
+প্রতিটি শিক্ষার্থীর একটি কেন্দ্রীয় ডিজিটাল প্রোফাইল থাকবে।
+
+| Tab | Features |
+|---|---|
+| Overview | Photo, ID, Status, Basic Information |
+| Personal | Name, Date of Birth, Address |
+| Guardian | Father, Mother, Guardian, Emergency Contact |
+| Academic | Department, Program, Class, Session |
+| Attendance | Daily Logs, Monthly Summary |
+| Examination | Marks, Grade, Results |
+| Hifz | Sabaq, Sabqi, Manzil |
+| Finance | Invoices, Payments, Outstanding |
+| Hostel | Building, Room, Bed |
+| Library | Issued Books, Returns |
+| Documents | Certificates, Birth Registration, Files |
+| History | Admission, Promotion, Transfer, Changes |
+
+### C. Student Lifecycle
+
+```text
+Applicant
+   |
+Application Review
+   |
+Admission Approval
+   |
+Student ID Generation
+   |
+Class Enrollment
+   |
+Active Student
+   |
+Promotion / Transfer
+   |
+Graduation / Alumni
+```
+
+### D. Important Rules
+
+- Student ID হবে Unique এবং স্থায়ী।
+- একজন শিক্ষার্থীর একাধিক Academic Session-এর রেকর্ড থাকবে।
+- Promotion হলে পুরোনো Academic History মুছে যাবে না।
+- Student Delete না করে Archive/Inactive করা হবে।
+- Guardian-এর সঙ্গে Student-এর Relationship সংরক্ষণ করতে হবে।
+- একই শিক্ষার্থীর একাধিক Enrollment থাকলে প্রতিটি Session আলাদাভাবে পরিচালিত হবে।
+
+## 3.3 Admission Management
+
+### Features
+
+- Online Admission Application
+- Offline Admission Entry
+- Application Number Generation
+- Document Upload
+- Application Verification
+- Interview / Assessment
+- Admission Approval
+- Waitlist
+- Rejection
+- Admission Fee Invoice
+- Student ID Generation
+- Enrollment Automation
+
+### Workflow
+
+```text
+Application Submitted
+        |
+Initial Review
+        |
+Document Verification
+        |
+Assessment (If Required)
+        |
+Approval / Waitlist / Rejection
+        |
+Admission Fee Invoice
+        |
+Payment Confirmation
+        |
+Student Creation
+        |
+Class Enrollment
+```
+
+অনুমোদিত আবেদন থেকে Student Record তৈরির সময় Duplicate Student যাচাই করতে হবে।
+
+## 3.4 Academic Management
+
+### Structure
+
+```text
+Institution
+   |
+Campus
+   |
+Academic Year
+   |
+Education Stream
+   |
+Department
+   |
+Program
+   |
+Class / Jamaat
+   |
+Section
+   |
+Subject
+   |
+Teacher Assignment
+   |
+Student Enrollment
+```
+
+### Features
+
+- Academic Session Management
+- Education Streams
+- Departments
+- Programs
+- Classes / Jamaat
+- Sections
+- Subjects / Kitab
+- Subject Assignment
+- Teacher Assignment
+- Class Routine
+- Classroom Management
+- Academic Calendar
+- Syllabus Management
+- Promotion Management
+- Transfer Management
+
+### Class Routine
+
+- Day
+- Period
+- Start Time
+- End Time
+- Subject
+- Teacher
+- Room
+- Class
+- Section
+
+Routine Conflict Detection থাকতে হবে। একই শিক্ষক একই সময়ে দুটি ক্লাসে থাকতে পারবেন না।
+
+## 3.5 Attendance Management
+
+### Attendance Categories
+
+- Present
+- Absent
+- Late
+- Leave
+- Excused
+
+### Features
+
+- Daily Attendance
+- Class-wise Attendance
+- Teacher-wise Attendance
+- Bulk Attendance
+- Attendance Correction
+- Leave Approval
+- Monthly Summary
+- Attendance Percentage
+- Low Attendance Alerts
+- Attendance Reports
+- Biometric Integration (Future)
+
+### Workflow
+
+```text
+Teacher Opens Assigned Class
+           |
+Select Date
+           |
+Attendance Entry
+           |
+Save Attendance
+           |
+Database Transaction
+           |
+Attendance Summary Update
+           |
+Dashboard / Student Profile Update
+           |
+Guardian Notification (If Enabled)
+```
+
+### Special Requirements
+
+- একই Student + Class + Date-এর জন্য Duplicate Attendance হবে না।
+- Attendance Edit করলে আগের রেকর্ড Audit Log-এ থাকবে।
+- নির্দিষ্ট সময় পর Attendance Correction-এর জন্য Approval লাগবে।
+- Biometric Attendance ভবিষ্যতে সংযুক্ত হবে; প্রথম পর্যায়ে Manual Attendance কার্যকর করতে হবে।
+
+## 3.6 Examination Management
+
+### Features
+
+- Examination Categories
+- Exam Session
+- Exam Schedule
+- Subject-wise Marks Entry
+- Practical / Oral / Written Marks
+- Grade Configuration
+- Result Calculation
+- Result Verification
+- Result Approval
+- Marksheet Generation
+- Admit Card Generation
+- Tabulation Sheet
+- Public Result Publishing
+- Result Correction History
+
+### Result Workflow
+
+```text
+Exam Creation
+     |
+Subject Configuration
+     |
+Exam Schedule
+     |
+Marks Entry
+     |
+Teacher Submission
+     |
+Academic Verification
+     |
+Principal Approval
+     |
+Result Publication
+     |
+Student / Guardian Access
+```
+
+### Important Rules
+
+- Grading System Configurable হতে হবে।
+- প্রতিটি পরীক্ষার Full Marks ও Pass Marks নির্ধারণ করা যাবে।
+- অনুপস্থিত শিক্ষার্থীর Result Handling আলাদাভাবে নির্ধারণ করতে হবে।
+- Published Result পরিবর্তন করতে অনুমোদন লাগবে।
+- পুরোনো Result সংরক্ষিত থাকবে।
+
+## 3.7 LMS — Learning Management System
+
+### Course Management
+
+- Course Creation
+- Course Category
+- Course Enrollment
+- Course Materials
+- Lessons
+- Video Lessons
+- PDF / Documents
+- Audio Resources
+- Assignments
+- Student Submissions
+- Teacher Feedback
+- Grading
+- Course Progress
+- Completion Tracking
+
+### LMS Structure
+
+```text
+Course
+  |
+Module
+  |
+Lesson
+  |
+Learning Materials
+  |
+Assignment
+  |
+Submission
+  |
+Evaluation
+  |
+Progress
+```
+
+LMS-কে Academic Management-এর সঙ্গে সংযুক্ত করতে হবে, তবে Academic Class এবং Online Course-কে একই জিনিস হিসেবে বিবেচনা করা যাবে না।
+
+## 3.8 Finance & Accounts
+
+এটি একটি গুরুত্বপূর্ণ ও উচ্চ-নিরাপত্তার মডিউল।
+
+### A. Financial Overview
+
+- Total Income
+- Total Expenses
+- Cash Balance
+- Bank Balance
+- Monthly Collection
+- Fee Receivable
+- Fund Balance
+- Pending Payments
+- Budget vs Actual
+
+### B. Chart of Accounts
+
+Account Categories:
+
+- Assets
+- Liabilities
+- Equity / Fund Balances
+- Income
+- Expenses
+
+প্রতিটি Account-এর Unique Code ও Parent Account থাকবে।
+
+### C. Voucher Types
+
+| Code | Voucher |
+|---|---|
+| RV | Receipt Voucher |
+| PV | Payment Voucher |
+| CV | Contra Voucher |
+| JV | Journal Voucher |
+| ZV | Zakat Voucher |
+| FR | Fee Receipt |
+| SV | Salary Voucher |
+
+### D. Double-entry Accounting
+
+প্রতিটি Posted Voucher-এর ক্ষেত্রে:
+
+Total Debit = Total Credit
+
+একটি Voucher-এ একাধিক Debit ও Credit Entry থাকতে পারবে।
+
+### E. Fee Management
+
+- Fee Structure
+- Department-wise Fee
+- Class-wise Fee
+- Monthly Fee
+- Admission Fee
+- Hostel Fee
+- Examination Fee
+- Other Charges
+- Discount
+- Scholarship
+- Waiver
+- Late Fee
+- Invoice Generation
+- Payment Collection
+- Partial Payment
+- Outstanding Balance
+- Receipt Generation
+
+### F. Funds Management
+
+- General Fund
+- Zakat Fund
+- Lillah Boarding Fund
+- Sadaqah Fund
+- Waqf Fund
+
+প্রতিটি Fund-এর জন্য পৃথক Ledger, Balance ও Utilization Report থাকবে।
+
+Fund Restriction এমনভাবে কার্যকর করতে হবে যেন অনুমোদিত উদ্দেশ্য ছাড়া অর্থ ব্যবহার করা না যায়।
+
+### G. Financial Statements
+
+- General Ledger
+- Cash Book
+- Bank Book
+- Day Book
+- Trial Balance
+- Income & Expenditure
+- Balance Sheet
+- Fund Utilization
+- Fee Receivable
+- Expense Report
+- Budget Report
+
+### H. Financial Security Rules
+
+1. Posted Voucher সরাসরি Edit করা যাবে না।
+2. ভুল হলে Reversal বা Adjustment করতে হবে।
+3. Voucher Number Unique হবে।
+4. Duplicate Payment প্রতিরোধ করতে হবে।
+5. Approval ও Posting আলাদা দায়িত্ব হতে পারবে।
+6. Financial Period Closing থাকতে হবে।
+7. Closed Period-এ অনুমতি ছাড়া নতুন Entry করা যাবে না।
+8. প্রতিটি Financial Transaction Audit Log-এ থাকবে।
+
+### I. Payroll Integration
+
+HR Payroll থেকে Salary Calculation হবে।
+
+Approved Payroll → Salary Voucher → Payment → Payroll Status Update।
+
+Payroll ও Finance-এর মধ্যে Duplicate Salary Entry করা যাবে না।
+
+## 3.9 HR & Payroll Management
+
+### Staff Profile
+
+- Employee ID
+- Name
+- Photo
+- Contact
+- Address
+- Designation
+- Department
+- Joining Date
+- Employment Type
+- Salary Structure
+- Bank / Mobile Banking Details
+- Documents
+- Employment Status
+
+### HR Features
+
+- Employee Directory
+- Staff Attendance
+- Leave Management
+- Leave Approval
+- Employee History
+- Department Assignment
+- Designation Management
+- Salary Structure
+- Payroll Processing
+- Payslip Generation
+- Salary Payment Status
+- Performance Records
+
+## 3.10 Hostel Management
+
+### Features
+
+- Hostel Building
+- Floor
+- Room
+- Bed
+- Capacity
+- Occupancy
+- Student Allocation
+- Room Transfer
+- Vacancy Management
+- Hostel Fees
+- Hostel Complaints
+- Maintenance
+- Meal Management
+- Dining Records
+- Hostel Attendance
+- Hostel Reports
+
+### Allocation Workflow
+
+```text
+Student Approved
+      |
+Hostel Application
+      |
+Room Availability Check
+      |
+Bed Assignment
+      |
+Allocation Confirmation
+      |
+Student Profile Update
+```
+
+একটি Bed একই সময়ে একাধিক Active Student-এর জন্য বরাদ্দ করা যাবে না।
+
+## 3.11 Inventory & Procurement
+
+### Features
+
+- Inventory Categories
+- Item Registration
+- Stock In
+- Stock Out
+- Stock Adjustment
+- Supplier Management
+- Purchase Requests
+- Purchase Orders
+- Goods Receiving
+- Stock Transfer
+- Low Stock Alert
+- Stock Valuation
+- Inventory Reports
+
+### Finance Integration
+
+Purchase Request → Approval → Purchase → Goods Receiving → Inventory Update → Finance Voucher.
+
+## 3.12 Library Management
+
+### Features
+
+- Book Catalog
+- Author
+- Publisher
+- Category
+- ISBN
+- Book Copies
+- Book Issue
+- Book Return
+- Due Date
+- Overdue Alert
+- Fine Management
+- Lost / Damaged Books
+- Digital Library
+- PDF Resource Management
+
+## 3.13 Student Affairs & Discipline
+
+- Student Complaints
+- Counseling Records
+- Behavior Reports
+- Awards
+- Disciplinary Actions
+- Guardian Meetings
+- Special Permission
+- Leave Requests
+- Incident Management
+
+Sensitive records শুধুমাত্র অনুমোদিত ব্যক্তিরা দেখতে পারবেন।
+
+## 3.14 Task & Administration Management
+
+- Task Creation
+- Task Assignment
+- Department-wise Tasks
+- Priority
+- Deadline
+- Task Status
+- Progress Tracking
+- Meeting Schedule
+- Meeting Minutes
+- Decision Register
+- Follow-up Actions
+- Administrative Reports
+
+## 3.15 Communication Center
+
+- Internal Notifications
+- Notices
+- SMS Integration
+- WhatsApp Integration
+- Email Notifications
+- Guardian Notifications
+- Payment Reminders
+- Attendance Alerts
+- Examination Alerts
+- Delivery Status
+- Notification History
+
+## 3.16 Reports & Analytics
+
+একটি কেন্দ্রীয় Reporting Engine থাকবে।
+
+প্রধান রিপোর্ট:
+
+- Student Enrollment
+- Department-wise Students
+- Admission Report
+- Attendance Report
+- Examination Report
+- Fee Collection
+- Fee Receivable
+- Income & Expense
+- Trial Balance
+- Payroll
+- Hostel Occupancy
+- Inventory
+- Library
+- Staff Performance
+
+Export Formats:
+
+- PDF
+- Excel
+- CSV
+- Print
+
+## 3.17 Website CMS
+
+বর্তমান CMS-এর কার্যকারিতা সংরক্ষণ করে উন্নত করতে হবে।
+
+Features:
+
+- Hero Slider
+- Website Pages
+- Programs
+- Admission Information
+- Online Admission
+- Faculty
+- Leadership
+- Campus Facilities
+- Notices
+- Downloads
+- Syllabus
+- Public Results
+- Gallery
+- Events
+- FAQ
+- Contact Inbox
+- SEO Settings
+
+CMS থেকে Public Website-এ কনটেন্ট প্রকাশের আগে Draft → Review → Publish Workflow রাখা যেতে পারে।
+
+## 3.18 System Settings
+
+- Institution Profile
+- Campus Management
+- Academic Year
+- Department Configuration
+- Fee Configuration
+- Grading Configuration
+- User Management
+- Role Management
+- Permission Management
+- Notification Settings
+- Print Templates
+- Financial Settings
+- Backup & Restore
+- System Logs
+
+---
+
+# PART 04 — NEW PORTALS
+
+Full Scope-এর অংশ হিসেবে চারটি প্রধান Interface তৈরি হবে।
+
+## 4.1 Admin Portal
+
+সম্পূর্ণ Institutional Management-এর জন্য।
+
+Access:
+- All Authorized Modules
+- User & Permission Management
+- Reports
+- Approvals
+- Settings
+
+## 4.2 Teacher Portal
+
+### Dashboard
+
+- Today's Classes
+- Assigned Subjects
+- Pending Attendance
+- Pending Marks Submission
+- Assignments
+- Notices
+
+### Features
+
+- Assigned Class List
+- Class Routine
+- Student List
+- Attendance
+- Marks Entry
+- Assignment Creation
+- Assignment Evaluation
+- Learning Materials
+- Student Progress
+- Notices
+
+শিক্ষক শুধুমাত্র অনুমোদিত Class, Subject ও Academic Session-এর তথ্য পরিচালনা করতে পারবেন।
+
+## 4.3 Student Portal
+
+### Dashboard
+
+- Profile
+- Current Class
+- Attendance Summary
+- Results
+- Fee Status
+- Class Routine
+- Learning Materials
+- Assignments
+- Submission History
+- Notices
+- Hifz Progress
+- Hostel Information
+
+শিক্ষার্থী নিজের তথ্য ছাড়া অন্য শিক্ষার্থীর ব্যক্তিগত তথ্য দেখতে পারবেন না।
+
+## 4.4 Guardian Portal
+
+### Dashboard
+
+- Child Profile
+- Attendance
+- Examination Results
+- Fee Invoices
+- Payment History
+- Hifz Progress
+- Notices
+- Teacher Communication
+- Leave Requests
+
+একজন Guardian-এর একাধিক সন্তানের তথ্য দেখার সুবিধা থাকবে।
+
+Guardian শুধুমাত্র অনুমোদিত Relationship-এর Student Record দেখতে পারবেন।
+
+---
+
+# PART 05 — DATABASE DESIGN
+
+## 5.1 Database Design Principles
+
+- Relational Database
+- Normalized Data Structure
+- Unique Primary Keys
+- Foreign Key Relationships
+- Referential Integrity
+- Transactional Operations
+- Soft Delete Where Appropriate
+- Immutable Financial History
+- Created At / Updated At
+- Created By / Updated By
+- Audit Logging
+
+UUID Primary Key ব্যবহার করার প্রস্তাব করা হচ্ছে।
+
+## 5.2 Core Database Entities
+
+### A. Institution & Configuration
+
+```text
+institutions
+campuses
+academic_years
+education_streams
+departments
+programs
+classes
+sections
+subjects
+classrooms
+grading_schemes
+system_settings
+```
+
+### B. Students
+
+```text
+students
+guardians
+student_guardians
+student_documents
+student_addresses
+student_enrollments
+student_status_history
+student_transfers
+student_promotions
+```
+
+### C. Admission
+
+```text
+admission_applications
+admission_documents
+admission_reviews
+admission_assessments
+admission_approvals
+```
+
+### D. Academic
+
+```text
+academic_sessions
+class_subjects
+teacher_assignments
+class_routines
+academic_calendars
+syllabi
+```
+
+### E. Attendance
+
+```text
+student_attendance
+staff_attendance
+attendance_corrections
+leave_requests
+leave_approvals
+```
+
+### F. Examination
+
+```text
+examinations
+exam_subjects
+exam_schedules
+exam_marks
+exam_results
+grade_rules
+result_approvals
+result_publications
+```
+
+### G. Finance
+
+```text
+accounts
+account_groups
+funds
+financial_periods
+vouchers
+voucher_entries
+fee_structures
+fee_items
+fee_invoices
+fee_invoice_items
+fee_payments
+payment_allocations
+scholarships
+fee_waivers
+budgets
+bank_accounts
+```
+
+### H. HR
+
+```text
+employees
+employee_documents
+designations
+staff_departments
+salary_structures
+payroll_periods
+payroll_records
+salary_components
+```
+
+### I. Hostel
+
+```text
+hostel_buildings
+hostel_floors
+hostel_rooms
+hostel_beds
+hostel_allocations
+hostel_meals
+hostel_complaints
+```
+
+### J. Inventory
+
+```text
+inventory_categories
+inventory_items
+suppliers
+purchase_requests
+purchase_orders
+goods_receipts
+stock_transactions
+stock_adjustments
+```
+
+### K. Library
+
+```text
+books
+book_copies
+book_categories
+book_issues
+book_returns
+library_fines
+```
+
+### L. Hifz
+
+```text
+hifz_enrollments
+hifz_daily_records
+hifz_assessments
+hifz_targets
+hifz_teacher_feedback
+```
+
+### M. LMS
+
+```text
+courses
+course_enrollments
+course_modules
+lessons
+learning_materials
+assignments
+assignment_submissions
+assignment_evaluations
+course_progress
+```
+
+### N. Communication
+
+```text
+notices
+notice_audiences
+notifications
+notification_deliveries
+messages
+contact_inquiries
+```
+
+### O. Administration
+
+```text
+tasks
+task_assignments
+meetings
+meeting_minutes
+meeting_actions
+disciplinary_records
+student_complaints
+```
+
+### P. Security
+
+```text
+users
+user_profiles
+roles
+permissions
+role_permissions
+user_roles
+audit_logs
+login_sessions
+```
+
+### Q. System
+
+```text
+file_metadata
+system_backups
+integration_logs
+system_events
+```
+
+## 5.3 Important Database Relationships
+
+```text
+Student
+  |
+  |---- Student Guardian
+  |
+  |---- Academic Enrollment
+  |          |
+  |          |---- Class
+  |          |---- Academic Year
+  |          |---- Department
+  |
+  |---- Attendance Records
+  |
+  |---- Examination Results
+  |
+  |---- Fee Invoices
+  |          |
+  |          |---- Fee Payments
+  |          |---- Payment Allocations
+  |
+  |---- Hostel Allocation
+  |
+  |---- Hifz Records
+  |
+  |---- Library Issues
+  |
+  |---- Documents
+```
+
+এই কাঠামোর মাধ্যমে প্রতিটি Student Profile-এ সংশ্লিষ্ট মডিউলের তথ্য সংযুক্ত থাকবে।
+
+---
+
+# PART 06 — ROLE-BASED ACCESS CONTROL
+
+## 6.1 User Roles
+
+| Role | Access |
+|---|---|
+| Super Admin | Complete System |
+| Principal | Institutional Oversight & Approval |
+| Admin Officer | Student & Administration |
+| Academic Coordinator | Academic Management |
+| Department Head | Department Operations |
+| Teacher | Assigned Academic Operations |
+| Accounts Officer | Finance & Accounts |
+| HR Officer | HR & Payroll |
+| Hostel Manager | Hostel |
+| Librarian | Library |
+| Inventory Officer | Inventory |
+| CMS Officer | Website CMS |
+| Student | Own Records |
+| Guardian | Linked Child Records |
+
+## 6.2 Permission Matrix
+
+প্রতিটি Module-এ নিচের Permissions থাকবে:
+
+```text
+VIEW
+CREATE
+EDIT
+DELETE
+APPROVE
+POST
+EXPORT
+PUBLISH
+```
+
+সব Permission প্রত্যেক Module-এর জন্য প্রয়োজন হবে না। উদাহরণস্বরূপ, Financial Posted Voucher-এর জন্য সাধারণ Delete Permission থাকবে না।
+
+## 6.3 Security Implementation
+
+- Authentication বাধ্যতামূলক।
+- Role-based Access Control।
+- Module-level Permission।
+- Record-level Access Control।
+- Department-level Restrictions।
+- Server-side Authorization।
+- Database Row Level Security।
+- Sensitive Action Confirmation।
+- Session Management।
+- Audit Trail।
+
+শুধু Frontend-এ Button Hide করাকে Security হিসেবে গ্রহণ করা যাবে না। প্রতিটি গুরুত্বপূর্ণ কাজ Backend-এ যাচাই করতে হবে।
+
+---
+
+# PART 07 — GLOBAL WORKFLOW & AUTOMATION
+
+## 7.1 Admission Automation
+
+Application Approved → Student Record → Student ID → Enrollment → Admission Invoice → Payment Confirmation.
+
+## 7.2 Attendance Automation
+
+Attendance Saved → Attendance Summary → Student Profile → Dashboard → Guardian Notification.
+
+## 7.3 Fee Automation
+
+Academic Fee Configuration → Monthly Invoice → Payment → Receipt → Ledger → Outstanding Update.
+
+## 7.4 Examination Automation
+
+Exam Created → Marks Entry → Verification → Approval → Result Publication → Marksheet.
+
+## 7.5 Payroll Automation
+
+Staff Attendance → Salary Calculation → Payroll Approval → Salary Voucher → Payment → Payslip.
+
+## 7.6 Hostel Automation
+
+Room Creation → Bed Availability → Student Allocation → Occupancy Update → Hostel Fee.
+
+## 7.7 Inventory Automation
+
+Purchase Request → Approval → Purchase Order → Goods Receipt → Stock Update → Finance Entry.
+
+## 7.8 Notification Automation
+
+System Event → Notification Rule → Audience Selection → Delivery → Delivery Status → Notification History.
+
+প্রতিটি Automation Idempotent হতে হবে। একই Event একাধিকবার চালু হলেও Duplicate Invoice, Payment, Notification বা Voucher তৈরি হওয়া যাবে না।
+
+---
+
+# PART 08 — UI/UX DESIGN SYSTEM
+
+## 8.1 Design Direction
+
+**Style:** Modern Institutional ERP  
+**Visual Language:** Clean, Professional, Minimal  
+**Priority:** Information Clarity + Operational Efficiency
+
+### Color System
+
+| Purpose | Color |
+|---|---|
+| Primary | Deep Green |
+| Secondary | Neutral Slate |
+| Background | Light Gray / White |
+| Surface | White |
+| Success | Green |
+| Warning | Amber |
+| Danger | Red |
+| Information | Blue |
+
+অতিরিক্ত Gradient, Heavy Shadow ও Decorative Animation ব্যবহার করা যাবে না।
+
+## 8.2 Navigation Structure
+
+```text
+OVERVIEW
+  Dashboard
+
+STUDENT MANAGEMENT
+  Students
+  Admissions
+  Guardians
+
+ACADEMIC MANAGEMENT
+  Academics
+  LMS
+  Examinations
+  Hifz Management
+
+ATTENDANCE
+  Student Attendance
+  Staff Attendance
+  Leave Management
+
+FINANCE & ACCOUNTS
+  Financial Overview
+  Vouchers
+  Fee Billing
+  Donations & Funds
+  Ledgers
+  Payroll
+  Financial Statements
+
+ADMINISTRATION
+  HR & Payroll
+  Hostel
+  Inventory
+  Library
+  Student Affairs
+  Task Management
+
+COMMUNICATION & CMS
+  Notices
+  Communication Center
+  Website CMS
+
+REPORTS & ANALYTICS
+  Institutional Reports
+
+SETTINGS
+  Institution
+  Users & Roles
+  Academic Settings
+  Finance Settings
+  System Settings
+```
+
+Navigation Role-based হবে। ব্যবহারকারীর অনুমতি নেই এমন মেনু প্রদর্শিত হবে না।
+
+## 8.3 Global Components
+
+- Global Search
+- Notification Center
+- Academic Session Selector
+- Profile Menu
+- Breadcrumbs
+- Reusable Data Tables
+- Filter Panels
+- Modal Forms
+- Confirmation Dialogs
+- Status Badges
+- Pagination
+- Export Controls
+- Empty States
+- Error States
+- Loading States
+
+## 8.4 Language Support
+
+- বাংলা
+- English
+- Arabic
+
+RTL Support প্রয়োজনীয় Arabic Interface-এ কার্যকর হবে।
+
+Date Formatting:
+
+- Gregorian Date
+- Bengali Date (Display Option)
+- Hijri Date (Display Option)
+
+Database-এ Standard Date Format সংরক্ষিত থাকবে। স্থানীয় ভাষা ও Calendar শুধু Display Layer-এ পরিচালিত হবে।
+
+---
+
+# PART 09 — SYSTEM INTEGRATION
+
+## 9.1 Internal Integration Map
+
+| Source | Destination | Integration |
+|---|---|---|
+| Admission | Students | Student Creation |
+| Students | Academics | Enrollment |
+| Academics | Attendance | Class Roster |
+| Academics | Examination | Subject & Enrollment |
+| Attendance | Dashboard | Summary |
+| Finance | Students | Fee History |
+| HR | Finance | Payroll Voucher |
+| Inventory | Finance | Purchase Expense |
+| Hostel | Students | Accommodation |
+| Library | Students | Book History |
+| Hifz | Student Portal | Progress |
+| CMS | Public Website | Published Content |
+| Notifications | Guardian Portal | Alerts |
+
+## 9.2 Public Website Integration
+
+Public Website-এ নিম্নোক্ত তথ্য প্রকাশ করা যাবে:
+
+- Institution Information
+- Programs
+- Admission Circular
+- Online Application
+- Notices
+- Downloads
+- Public Results
+- Faculty
+- Events
+- Gallery
+
+Private Student Data কখনো Public API-তে প্রকাশ করা যাবে না।
+
+## 9.3 External Integrations
+
+Future Integration:
+
+- SMS Gateway
+- WhatsApp Business API
+- Email Service
+- Biometric Device
+- Online Payment Gateway
+- Google Calendar (If Required)
+- Cloud Backup
+- Analytics
+
+সব External Integration API/Adapter Layer দিয়ে পরিচালিত হবে, যাতে Provider পরিবর্তন করলেও মূল ERP ভাঙতে না হয়।
+
+---
+
+# PART 10 — SECURITY, BACKUP & DATA GOVERNANCE
+
+## 10.1 Security Requirements
+
+1. HTTPS বাধ্যতামূলক।
+2. Password Authentication ও প্রয়োজনমতো MFA।
+3. Secure Session Management।
+4. Server-side Permission Validation।
+5. Database RLS।
+6. File Access Policies।
+7. Rate Limiting।
+8. Input Validation।
+9. Sensitive Data Encryption।
+10. Audit Logging।
+
+## 10.2 Audit Log
+
+নিচের কাজগুলো সংরক্ষণ করতে হবে:
+
+- Login / Logout
+- Student Creation
+- Student Profile Update
+- Attendance Correction
+- Marks Change
+- Fee Adjustment
+- Voucher Approval
+- Voucher Posting
+- Payroll Approval
+- Permission Change
+- Notice Publication
+- Data Export
+
+Audit Record-এ থাকবে:
+
+```text
+User ID
+Action
+Module
+Record ID
+Previous Value
+New Value
+Timestamp
+IP / Session Reference
+Reason (If Required)
+```
+
+Audit Log সাধারণ ব্যবহারকারীরা পরিবর্তন করতে পারবেন না।
+
+## 10.3 Backup Strategy
+
+প্রস্তাবিত ব্যবস্থা:
+
+- Automated Daily Database Backup
+- Point-in-Time Recovery (Plan অনুযায়ী)
+- File Storage Backup
+- Separate Backup Storage
+- Periodic Restore Test
+- Backup Retention Policy
+
+শুধু Database Backup যথেষ্ট নয়। Uploaded Documents ও Media Files-এর Backup-ও প্রয়োজন।
+
+প্রাথমিক লক্ষ্য হিসেবে RPO 24 hours এবং RTO 8 hours নির্ধারণ করা যেতে পারে; ব্যবসায়িক প্রয়োজন ও বাজেট অনুযায়ী পরে উন্নত করতে হবে।
+
+---
+
+# PART 11 — DATA MIGRATION STRATEGY
+
+বর্তমান পোর্টালের ডেটা তিনটি জায়গায় রয়েছে:
+
+1. React In-memory State
+2. Accounting localStorage
+3. CMS localStorage
+
+এগুলো সরাসরি Production Database হিসেবে ব্যবহার করা যাবে না।
+
+## Migration Steps
+
+### Step 1: Existing Code Audit
+
+- সব Data Model সংগ্রহ।
+- সব Static Data শনাক্ত।
+- সব localStorage Key শনাক্ত।
+- Accounting Data Structure শনাক্ত।
+- CMS Data Structure শনাক্ত।
+- Component Dependencies শনাক্ত।
+
+### Step 2: Data Classification
+
+প্রতিটি ডেটাকে ভাগ করতে হবে:
+
+- Real Data
+- Sample Data
+- Test Data
+- Configuration
+- Transactional Data
+
+### Step 3: Database Mapping
+
+পুরোনো Data Structure-এর সঙ্গে নতুন Database Schema Mapping তৈরি।
+
+### Step 4: Migration Script
+
+- Data Export
+- Data Validation
+- Duplicate Detection
+- Type Conversion
+- Import
+- Integrity Check
+
+### Step 5: Reconciliation
+
+Finance-এর ক্ষেত্রে Opening Balance, Ledger, Voucher ও Trial Balance মিলিয়ে দেখতে হবে।
+
+### Step 6: Production Switch
+
+সব পরীক্ষা সফল হলে নতুন Database-কে Primary Source of Truth করতে হবে।
+
+পুরোনো ডেটা ও নতুন ডেটা একসঙ্গে দুই জায়গায় স্বাধীনভাবে পরিবর্তনযোগ্য রাখা যাবে না।
+
+---
+
+# PART 12 — DEVELOPMENT ROADMAP
+
+Development-কে ছয়টি Phase-এ ভাগ করা হবে।
+
+## PHASE 0 — Technical Audit & Blueprint Validation
+
+**Goal:** Existing System Understanding
+
+Tasks:
+
+- Current Repository Audit
+- Frontend Architecture Audit
+- Data Model Audit
+- Firebase Dependency Audit
+- Backend Cost Evaluation
+- Database Architecture Finalization
+- Migration Planning
+- UI/UX Review
+
+Deliverables:
+
+- Approved Architecture
+- Database ERD
+- Module Specifications
+- Migration Plan
+- Development Backlog
+
+## PHASE 1 — Core System Foundation
+
+**Goal:** Secure and Persistent ERP Foundation
+
+Tasks:
+
+- Backend Setup
+- Database Setup
+- Authentication
+- User Management
+- RBAC
+- Audit Logging
+- Institution Settings
+- Campus & Academic Session
+- Central API Layer
+- File Storage
+- Backup Configuration
+
+Acceptance:
+
+- Login Required
+- Unauthorized Access Blocked
+- Data Persists After Refresh
+- Multi-device Data Sync
+- Database Backup Works
+
+## PHASE 2 — Core ERP
+
+**Goal:** Operational Institutional Management
+
+Development Order:
+
+1. Student Management
+2. Admission Management
+3. Academic Management
+4. Attendance
+5. Examination
+6. Finance & Accounts
+7. HR & Payroll
+8. Hostel
+9. Inventory
+10. Reports
+11. Dashboard
+12. Website CMS Integration
+
+Acceptance:
+
+- All Core CRUD Operations Work
+- All Relevant Modules Connected
+- No Hardcoded Operational Data
+- Accurate Reports
+- Financial Transactions Balanced
+- Approval Workflows Functional
+
+## PHASE 3 — Advanced Institutional Modules
+
+- Hifz Management
+- LMS
+- Library
+- Student Affairs
+- Task Management
+- Communication Center
+- Advanced Reporting
+
+## PHASE 4 — User Portals
+
+- Teacher Portal
+- Student Portal
+- Guardian Portal
+- Portal-specific Permissions
+- Responsive Mobile Experience
+
+## PHASE 5 — Automation & External Integration
+
+- Biometric Attendance
+- SMS / WhatsApp
+- Payment Integration
+- Advanced Notifications
+- Scheduled Reports
+- Advanced Analytics
+- PWA / Mobile App
+
+---
+
+# PART 13 — TESTING & QUALITY ASSURANCE
+
+## 13.1 Testing Categories
+
+### Unit Testing
+- Utility Functions
+- Fee Calculations
+- Grade Calculations
+- Financial Calculations
+- Permission Logic
+
+### Integration Testing
+- Admission → Student
+- Attendance → Dashboard
+- Fee Payment → Accounting
+- Payroll → Finance
+- Inventory → Finance
+
+### End-to-End Testing
+- Complete Admission
+- Attendance Submission
+- Examination Publication
+- Fee Collection
+- Salary Payment
+- Guardian Login
+
+### Security Testing
+- Unauthorized Access
+- Cross-student Data Access
+- Department-level Restrictions
+- File Access Restrictions
+- Financial Approval Restrictions
+
+### Performance Testing
+- Large Student Lists
+- Multiple Concurrent Users
+- Reports
+- Search
+- Bulk Attendance
+- Financial Aggregations
+
+## 13.2 Definition of Done
+
+কোনো Module সম্পন্ন বলা যাবে না যতক্ষণ না:
+
+- Database Connected
+- CRUD Fully Functional
+- Validation Implemented
+- Authorization Implemented
+- Error Handling Implemented
+- Loading State Implemented
+- Empty State Implemented
+- Audit Requirements Met
+- Reports Verified
+- Responsive Design Verified
+- Automated Tests Passed
+
+শুধু সুন্দর UI বা Demo Data দিয়ে কোনো Module-কে Complete হিসেবে ঘোষণা করা যাবে না।
+
+---
+
+# PART 14 — DEVELOPMENT STANDARDS
+
+## 14.1 Code Architecture
+
+প্রস্তাবিত Project Structure:
+
+```text
+src/
+  app/
+    (auth)/
+    (admin)/
+    (teacher)/
+    (student)/
+    (guardian)/
+    api/
+
+  components/
+    ui/
+    shared/
+    forms/
+    tables/
+    layouts/
+
+  modules/
+    dashboard/
+    students/
+    admissions/
+    academics/
+    attendance/
+    examinations/
+    finance/
+    hr/
+    hostel/
+    inventory/
+    library/
+    hifz/
+    lms/
+    reports/
+    cms/
+    notifications/
+
+  lib/
+    auth/
+    database/
+    permissions/
+    validation/
+    storage/
+    pdf/
+    utils/
+
+  services/
+  hooks/
+  types/
+  config/
+
+supabase/
+  migrations/
+  seed.sql/
+  functions/
+
+tests/
+  unit/
+  integration/
+  e2e/
+```
+
+## 14.2 Development Rules
+
+- TypeScript Strict Mode।
+- Reusable Components।
+- Modular Services।
+- Centralized Validation।
+- No Hardcoded Production Data।
+- No Direct Database Logic Inside UI Components।
+- No Duplicate Business Logic।
+- Server-side Authorization।
+- Version-controlled Database Migrations।
+- Environment Variable Management।
+- Error Monitoring।
+- Git-based Development Workflow।
+
+## 14.3 AI Coding Agent Rules
+
+AI Agent-কে কাজ দেওয়ার সময়:
+
+1. একবারে একটি Module বা নির্দিষ্ট Feature।
+2. প্রথমে Existing Code Read করতে হবে।
+3. পরিবর্তনের আগে Dependency বুঝতে হবে।
+4. Existing Working Features অপ্রয়োজনে Rewrite করা যাবে না।
+5. Database Migration ছাড়া Schema পরিবর্তন করা যাবে না।
+6. Security Rules Test করতে হবে।
+7. Dummy Data ও Real Data আলাদা রাখতে হবে।
+8. প্রতিটি Feature-এর Test লিখতে হবে।
+9. Build ও Type Check সফল হতে হবে।
+10. কাজ শেষে পরিবর্তিত ফাইল ও Test Result রিপোর্ট করতে হবে।
+
+---
+
+# PART 15 — PROJECT PRIORITY MATRIX
+
+| Module | Priority | Phase |
+|---|---|---|
+| Authentication | Critical | 1 |
+| RBAC | Critical | 1 |
+| Database | Critical | 1 |
+| Audit Log | Critical | 1 |
+| Students | Critical | 2 |
+| Admissions | Critical | 2 |
+| Academics | Critical | 2 |
+| Attendance | Critical | 2 |
+| Finance | Critical | 2 |
+| Examinations | High | 2 |
+| HR & Payroll | High | 2 |
+| Hostel | High | 2 |
+| Dashboard | High | 2 |
+| Inventory | Medium | 2 |
+| Reports | High | 2 |
+| Hifz | High | 3 |
+| LMS | High | 3 |
+| Library | Medium | 3 |
+| Student Affairs | Medium | 3 |
+| Task Management | Medium | 3 |
+| Communication | High | 3 |
+| Teacher Portal | High | 4 |
+| Student Portal | High | 4 |
+| Guardian Portal | High | 4 |
+| Public Website Integration | High | 2–4 |
+| Biometric Integration | Future | 5 |
+
+---
+
+# PART 16 — FINAL PROJECT ACCEPTANCE CRITERIA
+
+প্রকল্পটি পূর্ণাঙ্গভাবে সফল বলে বিবেচিত হবে যখন:
+
+1. সব ব্যবহারকারী নিরাপদভাবে Login করতে পারবেন।
+2. প্রত্যেকে নিজের Role অনুযায়ী কাজ করতে পারবেন।
+3. সব Operational Data স্থায়ীভাবে Database-এ থাকবে।
+4. Student Lifecycle সম্পূর্ণ পরিচালনা করা যাবে।
+5. Academic ও Examination Management কার্যকর হবে।
+6. Attendance ও Hifz Progress নির্ভুলভাবে সংরক্ষিত হবে।
+7. Finance Double-entry ভিত্তিতে কাজ করবে।
+8. সব Financial Report যাচাইযোগ্য হবে।
+9. HR, Payroll ও Hostel কার্যকর হবে।
+10. Inventory ও Library পরিচালনা করা যাবে।
+11. সব Reports কেন্দ্রীয় Database থেকে তৈরি হবে।
+12. Teacher, Student ও Guardian Portal কার্যকর হবে।
+13. Public Website-এর সঙ্গে নিরাপদ Integration থাকবে।
+14. Audit Log ও Backup কার্যকর থাকবে।
+15. সম্পূর্ণ System Mobile, Tablet ও Desktop-এ ব্যবহারযোগ্য হবে।
+
+---
+
+# PART 17 — IMMEDIATE NEXT ACTIONS
+
+এই Blueprint অনুমোদনের পর Development সরাসরি শুরু হবে না। প্রথমে Phase 0 সম্পন্ন করতে হবে।
+
+### প্রথম ১০টি কাজ
+
+1. বর্তমান GitHub Repository সম্পূর্ণ পর্যালোচনা।
+2. বর্তমান Next.js Version ও Dependencies শনাক্ত।
+3. সব Data Provider ও localStorage Key শনাক্ত।
+4. Finance Module-এর Accounting Logic পরীক্ষা।
+5. CMS ও Public Website Integration পরীক্ষা।
+6. Firebase Usage ও Hosting Dependency পরীক্ষা।
+7. PostgreSQL বনাম Firebase-এর Technical Comparison।
+8. Final Database Schema ও ER Diagram তৈরি।
+9. RBAC Permission Matrix তৈরি।
+10. Phase-wise Implementation Backlog প্রস্তুত।
+
+### Phase 0-এর Final Deliverables
+
+- Technical Audit Report
+- Approved Technology Stack
+- Database ER Diagram
+- Database Schema
+- API Specification
+- Permission Matrix
+- Workflow Diagrams
+- Migration Specification
+- UI/UX Architecture
+- Development Task Breakdown
+
+**Phase 0 অনুমোদন ছাড়া Production Data Migration বা বড় ধরনের Code Rewrite শুরু করা যাবে না।**
+
+---
+
+# FINAL DEVELOPMENT DIRECTIVE
+
+Madrasatus Sunnah Admin Portal-কে একটি পূর্ণাঙ্গ Institutional ERP & LMS Ecosystem হিসেবে নির্মাণ করতে হবে।
+
+বর্তমান পোর্টালের কার্যকর UI, Finance Module, CMS এবং বিদ্যমান ফিচার যথাসম্ভব সংরক্ষণ করে ধাপে ধাপে উন্নয়ন করতে হবে।
+
+প্রথম লক্ষ্য হবে একটি নিরাপদ, স্থায়ী, সম্পর্কযুক্ত ও নির্ভরযোগ্য Core ERP তৈরি করা।
+
+এরপর একই কেন্দ্রীয় Backend-এর ওপর Teacher, Student, Guardian এবং Public Website Integration বাস্তবায়ন করতে হবে।
+
+**সবচেয়ে গুরুত্বপূর্ণ শর্ত:**
+
+> কোনো মডিউলকে বিচ্ছিন্নভাবে তৈরি করা যাবে না। প্রতিটি মডিউলকে কেন্দ্রীয় Database, Permission System, Audit Trail এবং প্রয়োজনীয় অন্যান্য মডিউলের সঙ্গে সমন্বিতভাবে তৈরি করতে হবে।
+
+**End Goal:** One Institution. One Central Database. Multiple Connected Portals. One Complete Management Ecosystem.
+
+**Project: MADRASATUS SUNNAH — Integrated Digital Institution Management System.**
