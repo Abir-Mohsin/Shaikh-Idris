@@ -144,7 +144,7 @@ export function FinanceReportsSection({
   const accountNameByCode = new Map(accounts.map((a) => [a.code, `${a.code} — ${a.name}`]));
 
   return (
-    <Surface className="p-6">
+    <Surface className="p-4 sm:p-6">
       <SectionHeader
         title="Institutional Financial Statements & Audit Reports"
         subtitle="Real-time double-entry statements computed directly from Chart of Accounts and Posted Vouchers"
@@ -196,7 +196,7 @@ export function FinanceReportsSection({
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -391,7 +391,7 @@ export function FinanceReportsSection({
 
       {/* 4. Fund Utilization */}
       {reportTab === 'funds' && (
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -433,7 +433,7 @@ export function FinanceReportsSection({
 
       {/* 5. Day Book */}
       {reportTab === 'day-book' && (
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">

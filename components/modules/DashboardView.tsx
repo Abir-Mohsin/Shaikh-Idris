@@ -212,18 +212,18 @@ export function DashboardView({
   const isHrLead = currentUser.role === 'HR Officer';
 
   return (
-    <div className="space-y-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="space-y-4 sm:space-y-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       {/* Role-Aware Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em] leading-snug">
             {currentUser.role} Workspace
           </h2>
-          <p className="text-[13px] text-[#64748B] mt-0.5">
+          <p className="text-[12.5px] sm:text-[13px] text-[#64748B] mt-0.5 truncate">
             {academicYear} · {currentUser.department ?? 'Mahadush Shaikh Idris Al-Islami'}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           {canAccessModule(currentUser.role, 'students') && (
             <SecondaryButton onClick={() => onNavigate('students')}>
               Student Directory
@@ -244,21 +244,21 @@ export function DashboardView({
 
       {/* Role-Specific Live KPI Cards */}
       {isHostelLead ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard title="Hostel Bed Occupancy" value={`${occupiedBeds} / ${totalBeds}`} trend={`${Math.round((occupiedBeds / Math.max(1, totalBeds)) * 100)}% beds allocated`} tone="success" />
           <StatCard title="Hostel Residents" value={erp.students.filter((s) => s.hostelResident).length.toString()} trend="Darul Iqamah active boarders" />
           <StatCard title="Open Hostel Complaints" value={erp.hostelComplaints.filter((c) => c.status === 'Pending').length.toString()} trend="Maintenance & dining" tone="warning" />
           <StatCard title="Pending Resident Leaves" value={erp.leaveRequests.filter((l) => l.status === 'Pending').length.toString()} trend="Awaiting clearance" />
         </div>
       ) : isHrLead ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard title="Total Faculty & Staff" value={totalStaff.toString()} trend="Active personnel roster" />
           <StatCard title="Staff Present Today" value={`${staffPresentToday} / ${totalStaff}`} trend="Logged check-in register" tone="success" />
           <StatCard title="Pending Payroll" value={pendingPayrollCount.toString()} trend="Awaiting SV disbursement" tone="warning" />
           <StatCard title="Staff Leave Requests" value={erp.leaveRequests.filter((l) => l.applicantType === 'Staff' && l.status === 'Pending').length.toString()} trend="Pending HR review" />
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           <StatCard title="Total Students" value={totalStudents.toString()} trend={`${activeStudents} currently active`} />
           <StatCard title="Teachers & Staff" value={totalStaff.toString()} trend={`${staffPresentToday} checked in today`} />
           <StatCard title="Avg. Attendance" value={`${avgAttendanceRate}%`} trend="Computed from daily logs" tone="success" />
@@ -269,8 +269,8 @@ export function DashboardView({
       )}
 
       {/* Middle Section: Stream Distribution + Pending Approvals Queue */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-7 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-7 p-4 sm:p-6">
           <SectionHeader
             title="Live Enrollment by Education Stream"
             subtitle="Calculated dynamically from active student records"
@@ -286,7 +286,7 @@ export function DashboardView({
               )
             }
           />
-          <div className="mt-5 space-y-3.5">
+          <div className="mt-4 sm:mt-5 space-y-3.5">
             {streamCounts.map((stream) => {
               const pct = Math.round((stream.count / Math.max(1, totalStudents)) * 100);
               const barWidth = Math.max(8, Math.round((stream.count / maxStreamCount) * 100));
@@ -310,7 +310,7 @@ export function DashboardView({
           </div>
         </Surface>
 
-        <Surface className="lg:col-span-5 p-6">
+        <Surface className="lg:col-span-5 p-4 sm:p-6">
           <SectionHeader
             title="Pending Approvals & Alerts"
             subtitle="Vouchers, leaves, and procurement requiring action"
@@ -360,8 +360,8 @@ export function DashboardView({
       </div>
 
       {/* Bottom Section: Recent Activities + Upcoming Examinations + Notices */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-5 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-5 p-4 sm:p-6">
           <SectionHeader
             title="Live System Activities"
             subtitle="Automated events across ERP modules"
@@ -379,12 +379,12 @@ export function DashboardView({
             ))}
           </div>
           {canAccessModule(currentUser.role, 'students') && erp.students[0] && (
-            <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-[12px]">
+            <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-[12px]">
               <span className="text-[#64748B]">Quick Inspect Student 360°</span>
               <button
                 type="button"
                 onClick={() => onSelectStudent(erp.students[0].id)}
-                className="text-[#14532D] font-semibold hover:underline cursor-pointer"
+                className="text-[#14532D] font-semibold hover:underline cursor-pointer truncate"
               >
                 {erp.students[0].name}
               </button>
@@ -392,7 +392,7 @@ export function DashboardView({
           )}
         </Surface>
 
-        <Surface className="lg:col-span-3 p-6">
+        <Surface className="lg:col-span-3 p-4 sm:p-6">
           <SectionHeader
             title="Examinations"
             subtitle="Schedules & workflow"
@@ -412,7 +412,7 @@ export function DashboardView({
             {erp.exams.slice(0, 3).map((exam) => (
               <div key={exam.id} className="py-3 first:pt-1 last:pb-1">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="text-[13px] font-medium text-[#0F172A] leading-snug">
+                  <div className="text-[13px] font-medium text-[#0F172A] leading-snug min-w-0">
                     {exam.examName}
                   </div>
                   <StatusLabel status={exam.workflowState ?? exam.status} />
@@ -425,7 +425,7 @@ export function DashboardView({
           </div>
         </Surface>
 
-        <Surface className="lg:col-span-4 p-6">
+        <Surface className="lg:col-span-4 p-4 sm:p-6">
           <SectionHeader
             title="Notice Board"
             subtitle="Institutional circulars"

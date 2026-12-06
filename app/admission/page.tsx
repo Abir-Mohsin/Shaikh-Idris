@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Download } from 'lucide-react';
 import { useCmsData } from '@/lib/cms-store';
 import { PublicHeader } from '@/components/public/PublicHeader';
 import { PublicFooter } from '@/components/public/PublicFooter';
-import { PageHeader, SectionHeading, downloadTextSummary } from '@/components/public/PublicShared';
+import { PageHeader, SectionHeading } from '@/components/public/PublicShared';
+import { downloadAdmissionFormPdf } from '@/lib/pdf-utils';
 import {
   FormField,
   PrimaryButton,
@@ -98,15 +100,11 @@ export default function AdmissionPage() {
                 </p>
                 <div className="pt-2">
                   <SecondaryButton
-                    onClick={() =>
-                      downloadTextSummary(
-                        'Mahadush_Shaikh_Idris_Al_Islami_Admission_Form.txt',
-                        'Official Admission Guidelines & Printable Form',
-                        `${data.admissionConfig.circularTitle}\nSession: ${data.admissionConfig.sessionLabel}\n\nRequired Documents:\n${data.admissionConfig.requirements.join('\n')}`
-                      )
-                    }
+                    onClick={() => downloadAdmissionFormPdf(data.admissionConfig)}
+                    className="inline-flex items-center gap-2"
                   >
-                    Download Printable Form
+                    <Download className="w-4 h-4 text-[#14532D]" />
+                    <span>Download Printable Form (PDF)</span>
                   </SecondaryButton>
                 </div>
               </div>

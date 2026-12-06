@@ -162,7 +162,7 @@ function FeeCollectionForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="lg:col-span-5 border border-[#E2E8F0] rounded-lg p-5 space-y-4 bg-[#F8FAFC]"
+      className="lg:col-span-5 border border-[#E2E8F0] rounded-lg p-4 sm:p-5 space-y-4 bg-[#F8FAFC]"
     >
       <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E2E8F0]">
         <h3 className="text-[14px] font-semibold text-[#0F172A]">
@@ -623,9 +623,9 @@ export function FinanceView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Compact Finance Section Navigation Strip */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg px-3 py-2 flex items-center gap-1 overflow-x-auto">
+      <div className="bg-white border border-[#E2E8F0] rounded-lg px-2.5 sm:px-3 py-2 flex items-center gap-1 overflow-x-auto">
         {FINANCE_SECTIONS.map((sec) => {
           const active = sec.id === activeSection;
           return (
@@ -668,8 +668,8 @@ export function FinanceView({
 
       {/* 1. FINANCIAL OVERVIEW */}
       {activeSection === 'overview' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <StatCard
               title="YTD Operating Revenue & Grants"
               value={formatBDT(statements.totalIncome)}
@@ -693,7 +693,7 @@ export function FinanceView({
             />
           </div>
 
-          <Surface className="p-6">
+          <Surface className="p-4 sm:p-6">
             <SectionHeader
               title={canCreateFinance ? 'Treasury Operations & Quick Vouchers' : 'Treasury & Fund Oversight'}
               subtitle={`Double-entry equilibrium: ${
@@ -719,7 +719,7 @@ export function FinanceView({
 
             {/* Quick Madrasa Voucher Launchers (Maker only) */}
             {canCreateFinance && (
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div className="mt-5 grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
                 {[
                   {
                     label: 'Receipt Voucher (RV)',
@@ -811,7 +811,7 @@ export function FinanceView({
                     Open Voucher Register
                   </button>
                 </div>
-                <div className="mt-2 overflow-x-auto">
+                <div className="mt-2 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-[#E2E8F0] text-[11.5px] text-[#64748B]">
@@ -861,7 +861,7 @@ export function FinanceView({
 
       {/* 2. VOUCHERS & ENTRIES */}
       {activeSection === 'vouchers' && (
-        <Surface className="p-6">
+        <Surface className="p-4 sm:p-6">
           <SectionHeader
             title="Vouchers & Double-Entry Register"
             subtitle="Issue, post, void, and print Receipt (RV), Payment (PV), Contra (CV), Journal (JV), Zakat/Lillah (ZV), Fee (FR), and Salary (SV) vouchers"
@@ -961,7 +961,7 @@ export function FinanceView({
             </span>
           </div>
 
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
             {filteredVouchers.length === 0 ? (
               <EmptyState
                 icon={FileText}
@@ -1084,8 +1084,8 @@ export function FinanceView({
 
       {/* 3. FEE BILLING & COLLECTION */}
       {activeSection === 'fees' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <StatCard
               title="Total Active Invoices"
               value={invoices.length.toString()}
@@ -1111,7 +1111,7 @@ export function FinanceView({
             />
           </div>
 
-          <Surface className="p-6">
+          <Surface className="p-4 sm:p-6">
             <SectionHeader
               title="Fee Billing & Official Student Receipt Collection (FR)"
               subtitle="Collecting a fee settles student invoices and posts DR Cash/Bank / CR Tuition Income"
@@ -1232,18 +1232,18 @@ export function FinanceView({
 
                 {/* Student Fee Invoices & Aging */}
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 mb-3">
                     <h3 className="text-[14px] font-semibold text-[#0F172A]">
                       Student Fee Invoices &amp; Aging Status
                     </h3>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                       <input
                         type="search"
                         value={invoiceSearch}
                         onChange={(e) => setInvoiceSearch(e.target.value)}
                         placeholder="Search invoice or student..."
                         aria-label="Search student invoices"
-                        className={`${inputClassName} py-1.5 text-[12px] w-44`}
+                        className={`${inputClassName} py-1.5 text-[12px] flex-1 sm:flex-none sm:w-44`}
                       />
                       <select
                         aria-label="Filter invoice status"
@@ -1253,7 +1253,7 @@ export function FinanceView({
                             e.target.value as 'All' | InvoiceRecord['status']
                           )
                         }
-                        className={`${inputClassName} py-1.5 text-[12px] w-32`}
+                        className={`${inputClassName} py-1.5 text-[12px] w-32 shrink-0`}
                       >
                         <option value="All">All Statuses</option>
                         <option value="Overdue">Overdue</option>
@@ -1343,16 +1343,16 @@ export function FinanceView({
 
       {/* 4. MADRASA FUNDS & DONATIONS */}
       {activeSection === 'funds' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             {fundSummaries.map((f) => (
               <div
                 key={f.fund}
-                className="bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col justify-between"
+                className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 sm:p-4 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[12px] font-semibold text-[#14532D]">{f.fund}</span>
-                  <div className="text-[22px] font-semibold text-[#0F172A] tabular-nums mt-2.5">
+                  <span className="text-[11.5px] sm:text-[12px] font-semibold text-[#14532D]">{f.fund}</span>
+                  <div className="text-[18px] sm:text-[22px] font-semibold text-[#0F172A] tabular-nums mt-2">
                     {formatBDT(f.availableBalance)}
                   </div>
                 </div>
@@ -1370,7 +1370,7 @@ export function FinanceView({
             ))}
           </div>
 
-          <Surface className="p-6">
+          <Surface className="p-4 sm:p-6">
             <SectionHeader
               title="Shariah Fund Governance — Zakat, Lillah Boarding, Sadaqah & Waqf"
               subtitle="Restricted funds are isolated from general campus expenditure and protected against over-disbursement"
@@ -1431,7 +1431,7 @@ export function FinanceView({
               ))}
             </div>
 
-            <div className="mt-5 overflow-x-auto">
+            <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               {fundVouchers.length === 0 ? (
                 <EmptyState
                   icon={Wallet}
@@ -1504,8 +1504,8 @@ export function FinanceView({
 
       {/* 5. EXPENSES & PAYABLES */}
       {activeSection === 'expenses' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <StatCard
               title="Posted Expense Vouchers (PV)"
               value={formatBDT(
@@ -1528,7 +1528,7 @@ export function FinanceView({
             />
           </div>
 
-          <Surface className="p-6">
+          <Surface className="p-4 sm:p-6">
             <SectionHeader
               title="Institutional Expenses & Payment Vouchers (PV)"
               subtitle="Darul Iqamah mess groceries, utilities, Kitab purchases, and campus maintenance bills"
@@ -1591,7 +1591,7 @@ export function FinanceView({
               </select>
             </div>
 
-            <div className="mt-5 overflow-x-auto">
+            <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               {filteredExpenses.length === 0 ? (
                 <EmptyState
                   icon={Receipt}

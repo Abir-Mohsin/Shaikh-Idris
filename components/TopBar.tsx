@@ -470,14 +470,14 @@ export function TopBar({
   );
 
   return (
-    <header className="no-print sticky top-0 z-20 h-16 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+    <header className="no-print sticky top-0 z-20 h-14 sm:h-16 bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0] px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
       {/* Left: Mobile Drawer + Breadcrumbs */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="lg:hidden p-2 -ml-2 text-[#475569] hover:text-[#0F172A] rounded-md hover:bg-[#F8FAFC]"
+          className="lg:hidden w-9 h-9 -ml-1.5 flex items-center justify-center text-[#334155] hover:text-[#0F172A] rounded-md hover:bg-[#F8FAFC] shrink-0 cursor-pointer"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -505,31 +505,43 @@ export function TopBar({
               <span aria-hidden="true" className="hidden md:inline text-[#CBD5E1]">
                 /
               </span>
-              <h1 className="text-[15px] font-semibold text-[#0F172A] truncate">
-                {currentFinanceSubTitle}
-              </h1>
+              <div className="min-w-0">
+                <h1 className="text-[14.5px] sm:text-[15px] font-semibold text-[#0F172A] truncate leading-tight">
+                  {currentFinanceSubTitle}
+                </h1>
+                <div className="sm:hidden text-[10.5px] text-[#64748B] truncate leading-tight">
+                  {currentUser.role}
+                </div>
+              </div>
             </>
           ) : (
-            <h1 className="text-[15px] font-semibold text-[#0F172A] truncate">{currentTitle}</h1>
+            <div className="min-w-0">
+              <h1 className="text-[14.5px] sm:text-[15px] font-semibold text-[#0F172A] truncate leading-tight">
+                {currentTitle}
+              </h1>
+              <div className="sm:hidden text-[10.5px] text-[#64748B] truncate leading-tight">
+                {currentUser.role}
+              </div>
+            </div>
           )}
         </div>
       </div>
 
       {/* Right: Search, Session, Alerts, Account Menu */}
-      <div className="flex items-center gap-2.5 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         {/* Compact Search Trigger (< xl) */}
         <div ref={mobileSearchRef} className="relative xl:hidden">
           <button
             type="button"
             onClick={() => setMobileSearchOpen((prev) => !prev)}
             aria-label="Search portal"
-            className="p-2 text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] rounded-md bg-white hover:bg-[#F8FAFC] cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] rounded-md bg-white hover:bg-[#F8FAFC] cursor-pointer"
           >
             <Search className="w-4 h-4" />
           </button>
 
           {mobileSearchOpen && (
-            <div className="absolute right-0 mt-1.5 w-80 bg-white border border-[#E2E8F0] rounded-lg p-2.5 z-40 shadow-sm">
+            <div className="fixed inset-x-3 top-[60px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-1.5 sm:w-80 bg-white border border-[#E2E8F0] rounded-lg p-3 z-40 shadow-lg">
               <div className="relative">
                 <Search
                   aria-hidden="true"
@@ -550,7 +562,7 @@ export function TopBar({
                       : t.searchPlaceholder
                   }
                   aria-label="Search portal"
-                  className="w-full pl-8 pr-3 py-1.5 text-[12.5px] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#14532D]"
+                  className="w-full pl-8 pr-3 py-2 text-[13px] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#14532D]"
                 />
               </div>
               {searchQuery.trim().length > 0 &&
@@ -619,7 +631,7 @@ export function TopBar({
             type="button"
             onClick={() => setNotificationsOpen((prev) => !prev)}
             aria-label={t.notifications}
-            className="relative p-2 text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] rounded-md bg-white hover:bg-[#F8FAFC] cursor-pointer"
+            className="relative w-9 h-9 flex items-center justify-center text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] rounded-md bg-white hover:bg-[#F8FAFC] cursor-pointer"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
@@ -630,7 +642,7 @@ export function TopBar({
           </button>
 
           {notificationsOpen && (
-            <div className="absolute right-0 mt-1.5 w-80 bg-white border border-[#E2E8F0] rounded-lg z-40 shadow-sm">
+            <div className="fixed inset-x-3 top-[60px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-1.5 sm:w-80 bg-white border border-[#E2E8F0] rounded-lg z-40 shadow-lg overflow-hidden">
               <div className="px-4 py-2.5 border-b border-[#E2E8F0] flex items-center justify-between">
                 <span className="text-[13px] font-semibold text-[#0F172A]">
                   {t.notifications}
@@ -928,13 +940,13 @@ export function TopBar({
         </div>
 
         {/* Account Menu */}
-        <div ref={accountRef} className="relative pl-2 border-l border-[#E2E8F0]">
+        <div ref={accountRef} className="relative pl-1.5 sm:pl-2 border-l border-[#E2E8F0]">
           <button
             type="button"
             onClick={() => setAccountOpen((prev) => !prev)}
             aria-expanded={accountOpen}
             aria-label="Account menu"
-            className="flex items-center gap-2.5 text-left hover:bg-[#F8FAFC] px-2 py-1 rounded-md transition-colors cursor-pointer"
+            className="flex items-center gap-2 sm:gap-2.5 text-left hover:bg-[#F8FAFC] p-1 sm:px-2 sm:py-1 rounded-md transition-colors cursor-pointer"
           >
             <div className="w-8 h-8 rounded-md bg-[#14532D] text-white text-[11.5px] font-semibold flex items-center justify-center shrink-0 overflow-hidden">
               {isStudentPortal && activeStudent?.avatarUrl ? (
@@ -961,7 +973,7 @@ export function TopBar({
           </button>
 
           {accountOpen && (
-            <div className="absolute right-0 mt-1.5 w-64 bg-white border border-[#E2E8F0] rounded-lg z-40 shadow-sm overflow-hidden">
+            <div className="fixed right-3 top-[60px] w-[min(17rem,calc(100vw-1.5rem))] sm:absolute sm:right-0 sm:top-full sm:mt-1.5 sm:w-64 bg-white border border-[#E2E8F0] rounded-lg z-40 shadow-lg overflow-hidden">
               <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC] flex items-center gap-3">
                 {isStudentPortal && activeStudent?.avatarUrl && (
                   // eslint-disable-next-line @next/next/no-img-element

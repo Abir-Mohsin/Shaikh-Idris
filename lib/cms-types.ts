@@ -272,6 +272,10 @@ export interface CmsSiteData {
     circularTitleBengali: string;
     eligibilityNote: string;
     requirements: string[];
+    printableFormPdfUrl?: string;
+    printableFormFileName?: string;
+    printableFormFileSize?: string;
+    printableFormUpdatedAt?: string;
   };
   contactInfo: {
     institutionName: string;

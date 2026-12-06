@@ -161,9 +161,9 @@ export function ExaminationsView({
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <Surface>
-        <div className="px-6 pt-5 pb-1">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
           <SectionHeader
             title="Examinations, Marks & Results"
             subtitle={
@@ -193,9 +193,9 @@ export function ExaminationsView({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {activeTab === 'schedules' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -278,7 +278,7 @@ export function ExaminationsView({
 
           {activeTab === 'results' && (
             <div className="space-y-4">
-              <div className="overflow-x-auto">
+              <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -346,7 +346,7 @@ export function ExaminationsView({
           )}
 
           {activeTab === 'grading' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse max-w-2xl">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -381,7 +381,7 @@ export function ExaminationsView({
                 <strong className="text-[#14532D]">/academics/results</strong> using only the authorized Student ID (private student contact and financial details remain hidden).
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -664,7 +664,8 @@ export function ExaminationsView({
               </div>
             </div>
 
-            <table className="w-full text-left border-collapse text-[13px]">
+            <div className="-mx-2 px-2 sm:mx-0 sm:px-0 overflow-x-auto">
+              <table className="w-full min-w-[460px] text-left border-collapse text-[13px]">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
                   <th className="py-2 pr-3 font-medium">Subject</th>
@@ -698,6 +699,7 @@ export function ExaminationsView({
                 ))}
               </tbody>
             </table>
+            </div>
 
             <div className="pt-4 border-t border-[#E2E8F0] flex justify-end gap-2">
               <SecondaryButton onClick={() => setMarksheetStudent(null)}>Close</SecondaryButton>

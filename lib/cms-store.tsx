@@ -910,6 +910,9 @@ export const DEFAULT_CMS_DATA: CmsSiteData = {
       'Copy of Father / Legal Guardian National ID (NID)',
       'Transfer Certificate (TC) or recent progress report (for transferring students)',
     ],
+    printableFormFileName: 'Mahadush_Shaikh_Idris_Admission_Form_2026.pdf',
+    printableFormFileSize: '420 KB (Official PDF)',
+    printableFormUpdatedAt: '2026-11-20',
   },
   contactInfo: {
     institutionName: 'Mahadush Shaikh Idris Al-Islami',

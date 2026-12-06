@@ -242,20 +242,20 @@ export function StudentsView({
     const studentBooks = erp.libraryIssues.filter((i) => i.studentId === selectedStudent.id);
 
     return (
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <SecondaryButton onClick={() => onSelectStudent(null)} className="flex items-center gap-1.5">
+      <div className="space-y-4 sm:space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 min-w-0">
+            <SecondaryButton onClick={() => onSelectStudent(null)} className="inline-flex items-center gap-1.5 self-start">
               <ChevronLeft className="w-4 h-4" />
               Directory
             </SecondaryButton>
-            <div className="flex items-center gap-3 relative">
+            <div className="flex items-center gap-3 relative min-w-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedStudent.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${selectedStudent.id}`}
                 alt={selectedStudent.name}
                 onClick={() => canEdit && setPhotoModalOpen(true)}
-                className={`w-12 h-12 rounded-full object-cover border-2 border-[#14532D] shadow-sm bg-[#F0FDF4] ${canEdit ? 'cursor-pointer hover:ring-2 hover:ring-[#14532D]' : ''}`}
+                className={`w-12 h-12 rounded-full object-cover border-2 border-[#14532D] shadow-sm bg-[#F0FDF4] shrink-0 ${canEdit ? 'cursor-pointer hover:ring-2 hover:ring-[#14532D]' : ''}`}
                 referrerPolicy="no-referrer"
                 title={canEdit ? 'Click to change photo / ছবি পরিবর্তন' : selectedStudent.name}
               />
@@ -270,10 +270,10 @@ export function StudentsView({
                   <Camera className="w-2.5 h-2.5" />
                 </button>
               )}
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-[18px] font-semibold text-[#0F172A]">
-                    {selectedStudent.name} — Student 360°
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-[16.5px] sm:text-[18px] font-semibold text-[#0F172A] truncate">
+                    {selectedStudent.name} — 360°
                   </h2>
                   {canEdit && (
                     <button
@@ -286,7 +286,7 @@ export function StudentsView({
                     </button>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#64748B] mt-0.5">
+                <div className="flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] text-[#64748B] mt-0.5">
                   <span className="tabular-nums font-semibold text-[#14532D]">{selectedStudent.id}</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-arabic">{selectedStudent.nameArabic}</span>
@@ -331,11 +331,11 @@ export function StudentsView({
         </div>
 
         <Surface>
-          <div className="px-6 pt-2">
+          <div className="px-4 sm:px-6 pt-2">
             <TabBar tabs={visibleProfileTabs} activeTab={activeProfileTab} onChange={setProfileTab} />
           </div>
 
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             {activeProfileTab === 'overview' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                 <div className="p-4 border border-[#E2E8F0] rounded-md min-w-0">
@@ -549,6 +549,7 @@ export function StudentsView({
                     description="Daily attendance submitted in the Attendance module automatically syncs here."
                   />
                 ) : (
+                  <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -561,7 +562,7 @@ export function StudentsView({
                     <tbody className="divide-y divide-[#E2E8F0] text-[13px]">
                       {selectedStudent.attendanceLogs.map((log, i) => (
                         <tr key={`${log.date}-${i}`}>
-                          <td className="py-2.5 pr-4 tabular-nums">{log.date}</td>
+                          <td className="py-2.5 pr-4 tabular-nums whitespace-nowrap">{log.date}</td>
                           <td className="py-2.5 pr-4">
                             <StatusLabel status={log.status} />
                           </td>
@@ -571,6 +572,7 @@ export function StudentsView({
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
               </div>
             )}
@@ -582,6 +584,7 @@ export function StudentsView({
                   description="Subject marks entered in Examinations will appear here automatically."
                 />
               ) : (
+                <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -597,7 +600,7 @@ export function StudentsView({
                       <tr key={i}>
                         <td className="py-2.5 pr-4 text-[#64748B]">{r.term}</td>
                         <td className="py-2.5 pr-4 font-medium text-[#0F172A]">{r.subject}</td>
-                        <td className="py-2.5 pr-4 text-right tabular-nums">
+                        <td className="py-2.5 pr-4 text-right tabular-nums whitespace-nowrap">
                           {r.marksObtained} / {r.totalMarks}
                         </td>
                         <td className="py-2.5 pr-4 text-right font-semibold text-[#14532D]">{r.grade}</td>
@@ -606,6 +609,7 @@ export function StudentsView({
                     ))}
                   </tbody>
                 </table>
+                </div>
               )
             )}
 
@@ -620,6 +624,7 @@ export function StudentsView({
                     description="Records logged in Hifz Management (Sabaq, Sabqi, Manzil) appear here."
                   />
                 ) : (
+                  <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -634,7 +639,7 @@ export function StudentsView({
                     <tbody className="divide-y divide-[#E2E8F0] text-[13px]">
                       {studentHifzLogs.map((h) => (
                         <tr key={h.id}>
-                          <td className="py-2.5 pr-4 tabular-nums">{h.date}</td>
+                          <td className="py-2.5 pr-4 tabular-nums whitespace-nowrap">{h.date}</td>
                           <td className="py-2.5 pr-4 tabular-nums font-medium">Para {h.currentPara}</td>
                           <td className="py-2.5 pr-4">{h.sabaqLines}</td>
                           <td className="py-2.5 pr-4">{h.sabqiPages}</td>
@@ -644,6 +649,7 @@ export function StudentsView({
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
               </div>
             )}
@@ -657,6 +663,7 @@ export function StudentsView({
                   {liveInvoices.length === 0 ? (
                     <p className="text-[13px] text-[#64748B]">No open invoices found in Finance Ledger.</p>
                   ) : (
+                    <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -671,16 +678,17 @@ export function StudentsView({
                       <tbody className="divide-y divide-[#E2E8F0] text-[13px]">
                         {liveInvoices.map((inv) => (
                           <tr key={inv.invoiceNo}>
-                            <td className="py-2.5 pr-4 tabular-nums font-medium">{inv.invoiceNo}</td>
+                            <td className="py-2.5 pr-4 tabular-nums font-medium whitespace-nowrap">{inv.invoiceNo}</td>
                             <td className="py-2.5 pr-4">{inv.category}</td>
-                            <td className="py-2.5 pr-4 tabular-nums text-[#64748B]">{inv.dueDate}</td>
-                            <td className="py-2.5 pr-4 text-right tabular-nums">{formatBDT(inv.amount)}</td>
-                            <td className="py-2.5 pr-4 text-right tabular-nums text-[#14532D]">{formatBDT(inv.paid)}</td>
+                            <td className="py-2.5 pr-4 tabular-nums text-[#64748B] whitespace-nowrap">{inv.dueDate}</td>
+                            <td className="py-2.5 pr-4 text-right tabular-nums whitespace-nowrap">{formatBDT(inv.amount)}</td>
+                            <td className="py-2.5 pr-4 text-right tabular-nums text-[#14532D] whitespace-nowrap">{formatBDT(inv.paid)}</td>
                             <td className="py-2.5 text-right"><StatusLabel status={inv.status} /></td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   )}
                 </div>
 
@@ -740,6 +748,7 @@ export function StudentsView({
                   description="Books issued from the Kutubkhana (Library) module will appear here."
                 />
               ) : (
+                <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -753,17 +762,18 @@ export function StudentsView({
                   <tbody className="divide-y divide-[#E2E8F0] text-[13px]">
                     {studentBooks.map((b) => (
                       <tr key={b.id}>
-                        <td className="py-2.5 pr-4 tabular-nums font-medium">{b.id}</td>
+                        <td className="py-2.5 pr-4 tabular-nums font-medium whitespace-nowrap">{b.id}</td>
                         <td className="py-2.5 pr-4">{b.bookTitle}</td>
-                        <td className="py-2.5 pr-4 tabular-nums text-[#64748B]">
+                        <td className="py-2.5 pr-4 tabular-nums text-[#64748B] whitespace-nowrap">
                           {b.issueDate} → {b.dueDate}
                         </td>
-                        <td className="py-2.5 pr-4 text-right tabular-nums">{formatBDT(b.fineAmount)}</td>
+                        <td className="py-2.5 pr-4 text-right tabular-nums whitespace-nowrap">{formatBDT(b.fineAmount)}</td>
                         <td className="py-2.5 text-right"><StatusLabel status={b.status} /></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+                </div>
               )
             )}
 
@@ -857,8 +867,8 @@ export function StudentsView({
 
   // ---------------- STUDENT DIRECTORY ----------------
   return (
-    <div className="space-y-6">
-      <Surface className="p-6">
+    <div className="space-y-4 sm:space-y-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Student Directory (Student 360°)"
           subtitle={`${erp.students.length} enrolled records across 7 education streams · Persistent Central Registry`}
@@ -974,7 +984,7 @@ export function StudentsView({
         )}
 
         {/* Table */}
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           {paginated.length === 0 ? (
             <EmptyState
               title="No matching students"
@@ -1114,7 +1124,7 @@ export function StudentsView({
         </div>
 
         {/* Pagination */}
-        <div className="mt-4 pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-[12px] text-[#64748B]">
+        <div className="mt-4 pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[12px] text-[#64748B]">
           <span className="tabular-nums">
             Showing {paginated.length} of {filtered.length} students (Page {currentPage} of {totalPages})
           </span>

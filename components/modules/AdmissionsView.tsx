@@ -935,11 +935,11 @@ export function AdmissionsView({
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Top Action Header + Sub-Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
+          <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
             Admission Management &amp; Analytics
           </h2>
           <p className="text-[13px] text-[#64748B]">
@@ -1020,9 +1020,9 @@ export function AdmissionsView({
 
       {/* ==================== TAB 1: OVERVIEW & APPLICATIONS ==================== */}
       {activeTab === 'overview' && (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {/* 10 Clickable KPI Stat Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
             {kpiCards.map((card) => {
               const isSelected =
                 card.filterStatus !== 'All' && filters.status === card.filterStatus;
@@ -1037,17 +1037,17 @@ export function AdmissionsView({
                       handleKpiClick(card.filterStatus);
                     }
                   }}
-                  className={`text-left bg-white border rounded-lg p-4 transition-all hover:border-[#14532D] cursor-pointer ${
+                  className={`text-left bg-white border rounded-lg p-3.5 sm:p-4 transition-all hover:border-[#14532D] cursor-pointer ${
                     isSelected ? 'ring-2 ring-[#14532D] border-[#14532D]' : card.tone
                   }`}
                 >
-                  <div className="text-[11.5px] font-medium text-[#64748B] truncate">
+                  <div className="text-[11px] sm:text-[11.5px] font-medium text-[#64748B] truncate">
                     {card.label}
                   </div>
-                  <div className="mt-2 text-[24px] font-semibold text-[#0F172A] tabular-nums leading-none">
+                  <div className="mt-2 text-[20px] sm:text-[24px] font-semibold text-[#0F172A] tabular-nums leading-none">
                     {card.value}
                   </div>
-                  <div className="mt-1.5 text-[11px] text-[#64748B] truncate tabular-nums">
+                  <div className="mt-1.5 text-[10.5px] sm:text-[11px] text-[#64748B] truncate tabular-nums">
                     {card.subtext}
                   </div>
                 </button>
@@ -1088,9 +1088,9 @@ export function AdmissionsView({
           </Surface>
 
           {/* Advanced 10-Filter Bar + Multi-field Search */}
-          <Surface className="p-5 space-y-4">
+          <Surface className="p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="relative flex-1 min-w-[260px]">
+              <div className="relative w-full sm:flex-1 sm:min-w-[240px]">
                 <Search
                   className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
@@ -1427,7 +1427,7 @@ export function AdmissionsView({
 
           {/* Smart Application Data Table */}
           <div ref={tableRef}>
-            <Surface className="p-5">
+            <Surface className="p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
                 <div>
                   <h3 className="text-[15.5px] font-semibold text-[#0F172A]">
@@ -1506,7 +1506,7 @@ export function AdmissionsView({
                   />
                 </div>
               ) : (
-                <div className="mt-4 overflow-x-auto max-h-[620px]">
+                <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto max-h-[620px]">
                   <table className="w-full text-left border-collapse">
                     <thead className="sticky top-0 bg-[#F8FAFC] z-10 border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
                       <tr>
@@ -1942,8 +1942,8 @@ export function AdmissionsView({
 
       {/* ==================== TAB 5: DUPLICATES & AUDIT LOG ==================== */}
       {activeTab === 'audit' && (
-        <div className="space-y-6">
-          <Surface className="p-6">
+        <div className="space-y-4 sm:space-y-6">
+          <Surface className="p-4 sm:p-6">
             <SectionHeader
               title="Duplicate Application Detection Scanner"
               subtitle="Detects overlapping applicant names, dates of birth, guardian mobiles, and existing Student IDs without auto-deleting records"
@@ -2008,12 +2008,12 @@ export function AdmissionsView({
             )}
           </Surface>
 
-          <Surface className="p-6">
+          <Surface className="p-4 sm:p-6">
             <SectionHeader
               title="Immutable Admission Audit Trail"
               subtitle="Records application creations, edits, document verifications, assessments, approvals, enrollments, bulk operations, and exports"
             />
-            <div className="mt-4 overflow-x-auto">
+            <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse text-[12.5px]">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[#64748B]">

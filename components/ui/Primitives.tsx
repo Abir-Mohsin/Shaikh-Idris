@@ -27,12 +27,20 @@ export function SectionHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3.5 sm:pb-4 border-b border-[#E2E8F0]">
       <div className="min-w-0">
-        <h2 className="text-[16px] font-semibold text-[#0F172A] tracking-[-0.015em]">{title}</h2>
-        {subtitle && <p className="text-[13px] text-[#64748B] mt-0.5">{subtitle}</p>}
+        <h2 className="text-[15.5px] sm:text-[16px] font-semibold text-[#0F172A] tracking-[-0.015em] leading-snug">
+          {title}
+        </h2>
+        {subtitle && (
+          <p className="text-[12.5px] sm:text-[13px] text-[#64748B] mt-0.5 leading-snug">
+            {subtitle}
+          </p>
+        )}
       </div>
-      {action && <div className="flex flex-wrap items-center gap-2 shrink-0">{action}</div>}
+      {action && (
+        <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full">{action}</div>
+      )}
     </div>
   );
 }
@@ -71,13 +79,17 @@ export function StatCard({
             : 'text-[#0F172A]';
 
   return (
-    <div className={`bg-white border ${toneBorder} rounded-lg p-5`}>
-      <p className="text-[12px] font-medium text-[#64748B] tracking-[0.01em] truncate">{title}</p>
-      <p className={`text-[24px] font-semibold ${valueColor} tabular-nums mt-2 leading-none`}>
+    <div className={`bg-white border ${toneBorder} rounded-lg p-3.5 sm:p-5 h-full flex flex-col justify-between min-w-0`}>
+      <p className="text-[11.5px] sm:text-[12px] font-medium text-[#64748B] tracking-[0.01em] truncate">
+        {title}
+      </p>
+      <p className={`text-[18px] sm:text-[24px] font-semibold ${valueColor} tabular-nums mt-1.5 sm:mt-2 leading-tight break-words`}>
         {value}
       </p>
       {trend && (
-        <p className="text-[12px] text-[#64748B] mt-2.5 tabular-nums truncate">{trend}</p>
+        <p className="text-[11px] sm:text-[12px] text-[#64748B] mt-1.5 sm:mt-2.5 tabular-nums line-clamp-2 sm:truncate leading-snug">
+          {trend}
+        </p>
       )}
     </div>
   );
@@ -207,7 +219,7 @@ export function TabBar({
   onChange: (id: string) => void;
 }) {
   return (
-    <div className="flex items-center gap-1 overflow-x-auto border-b border-[#E2E8F0]">
+    <div className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto border-b border-[#E2E8F0] -mx-1 px-1">
       {tabs.map((tab) => {
         const isActive = tab.id === activeTab;
         return (
@@ -215,7 +227,7 @@ export function TabBar({
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`px-3.5 py-2.5 text-[13px] whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
+            className={`px-3 sm:px-3.5 py-2.5 text-[12.5px] sm:text-[13px] whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
               isActive
                 ? 'border-[#14532D] text-[#14532D] font-semibold'
                 : 'border-transparent text-[#64748B] hover:text-[#0F172A] font-normal'
@@ -293,29 +305,35 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
       <div
-        className={`w-full ${maxWidth} bg-white border border-[#E2E8F0] rounded-lg max-h-[90vh] flex flex-col`}
+        className={`w-full ${maxWidth} bg-white border border-[#E2E8F0] rounded-lg max-h-[92vh] sm:max-h-[90vh] flex flex-col shadow-xl`}
       >
-        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#E2E8F0]">
-          <div>
-            <h3 className="text-[16px] font-semibold text-[#0F172A]">{title}</h3>
-            {subtitle && <p className="text-[13px] text-[#64748B] mt-0.5">{subtitle}</p>}
+        <div className="flex items-start justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#E2E8F0]">
+          <div className="min-w-0">
+            <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#0F172A] leading-snug">
+              {title}
+            </h3>
+            {subtitle && (
+              <p className="text-[12px] sm:text-[13px] text-[#64748B] mt-0.5 leading-snug">
+                {subtitle}
+              </p>
+            )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="p-1.5 text-[#64748B] hover:text-[#0F172A] rounded-md hover:bg-[#F8FAFC] cursor-pointer"
+            className="w-8 h-8 flex items-center justify-center text-[#64748B] hover:text-[#0F172A] rounded-md hover:bg-[#F8FAFC] shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-6 overflow-y-auto">{children}</div>
+        <div className="p-4 sm:p-6 overflow-y-auto">{children}</div>
       </div>
     </div>
   );

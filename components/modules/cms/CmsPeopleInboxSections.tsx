@@ -2,7 +2,7 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronDown, ChevronUp, Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Download, FileText, Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
 import {
   CmsLeader,
   CmsResidentialConfig,
@@ -14,6 +14,7 @@ import {
   PublicExamResult,
 } from '@/lib/cms-types';
 import { MediaKey, PUBLIC_MEDIA } from '@/lib/public-media';
+import { downloadAdmissionFormPdf } from '@/lib/pdf-utils';
 import {
   FormField,
   PrimaryButton,
@@ -37,6 +38,38 @@ export function AdmissionsCircularSection({
   onNotify: (fb: FeedbackState) => void;
 }) {
   const [newRequirement, setNewRequirement] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [customUrl, setCustomUrl] = useState('');
+
+  const handlePdfUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      alert('Please select a valid PDF document (.pdf).');
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      alert('File size exceeds 8MB. Please select a smaller PDF file.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      if (typeof event.target?.result === 'string') {
+        const kbSize = Math.round(file.size / 1024);
+        onUpdateConfig({
+          printableFormPdfUrl: event.target.result,
+          printableFormFileName: file.name,
+          printableFormFileSize: `${kbSize > 1024 ? (kbSize / 1024).toFixed(1) + ' MB' : kbSize + ' KB'} (PDF)`,
+          printableFormUpdatedAt: new Date().toISOString().slice(0, 10),
+        });
+        onNotify({
+          type: 'success',
+          message: `Attached "${file.name}" to the public admission form download.`,
+        });
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   return (
     <div className="space-y-6">
@@ -173,6 +206,131 @@ export function AdmissionsCircularSection({
           >
             Add
           </SecondaryButton>
+        </div>
+      </div>
+
+      {/* Printable Admission Form PDF Attachment Section */}
+      <div className="border border-[#E2E8F0] rounded-md p-5 space-y-4 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#E2E8F0]">
+          <div>
+            <h4 className="text-[14px] font-semibold text-[#0F172A] flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[#14532D]" />
+              Printable Admission Form PDF (ভর্তি ফরমের পিডিএফ ফাইল)
+            </h4>
+            <p className="text-[12px] text-[#64748B] mt-0.5">
+              Attach an official PDF document here. Guardians and applicants clicking &quot;Download Printable Form&quot; on /admission will download this PDF.
+            </p>
+          </div>
+          <span className="text-[11.5px] font-medium text-[#14532D] bg-[#F0FDF4] px-2.5 py-1 rounded border border-[#BBF7D0]">
+            {config.printableFormPdfUrl ? 'Custom PDF Attached' : 'Institutional PDF Active'}
+          </span>
+        </div>
+
+        {/* Current status display */}
+        <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center text-[#14532D] shrink-0 font-bold text-[11px]">
+              PDF
+            </div>
+            <div>
+              <div className="font-semibold text-[13.5px] text-[#0F172A]">
+                {config.printableFormFileName || 'Mahadush_Shaikh_Idris_Admission_Form_2026.pdf'}
+              </div>
+              <div className="text-[12px] text-[#64748B]">
+                {config.printableFormFileSize || 'Standard Institutional PDF'} · Updated{' '}
+                {config.printableFormUpdatedAt || 'Active Session'}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => downloadAdmissionFormPdf(config)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12.5px] font-medium text-[#14532D] border border-[#14532D] hover:bg-[#F0FDF4] rounded-md transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Download / Preview PDF
+            </button>
+            {config.printableFormPdfUrl && (
+              <button
+                type="button"
+                onClick={() => {
+                  onUpdateConfig({
+                    printableFormPdfUrl: undefined,
+                    printableFormFileName: 'Mahadush_Shaikh_Idris_Admission_Form_2026.pdf',
+                    printableFormFileSize: '420 KB (Official PDF)',
+                    printableFormUpdatedAt: new Date().toISOString().slice(0, 10),
+                  });
+                  onNotify({
+                    type: 'success',
+                    message: 'Attached PDF reset to default institutional PDF.',
+                  });
+                }}
+                className="px-2.5 py-1.5 text-[12px] text-[#991B1B] hover:underline cursor-pointer"
+              >
+                Reset to Default
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Upload controls */}
+        <div className="space-y-3 pt-1">
+          <input
+            type="file"
+            ref={fileInputRef}
+            accept="application/pdf,.pdf"
+            className="hidden"
+            onChange={handlePdfUpload}
+          />
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[12.5px] font-medium text-white bg-[#14532D] hover:bg-[#114224] rounded-md transition-colors cursor-pointer"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              Upload PDF File (ডিভাইস থেকে পিডিএফ আপলোড)
+            </button>
+            <span className="text-[12px] text-[#64748B]">Supports any official PDF format up to 8MB</span>
+          </div>
+
+          <div className="pt-2">
+            <div className="text-[12px] font-medium text-[#475569] mb-1">
+              Or Attach External PDF Web URL (অথবা সরাসরি পিডিএফ ওয়েব লিঙ্ক দিন)
+            </div>
+            <div className="flex gap-2">
+              <input
+                type="url"
+                placeholder="https://example.com/admission-form.pdf"
+                value={customUrl}
+                onChange={(e) => setCustomUrl(e.target.value)}
+                className={inputClassName}
+              />
+              <SecondaryButton
+                onClick={() => {
+                  if (!customUrl.trim()) return;
+                  const url = customUrl.trim();
+                  const filename = url.split('/').pop()?.split('?')[0] || 'Admission_Form.pdf';
+                  onUpdateConfig({
+                    printableFormPdfUrl: url,
+                    printableFormFileName: filename.endsWith('.pdf') ? filename : `${filename}.pdf`,
+                    printableFormFileSize: 'External PDF Document',
+                    printableFormUpdatedAt: new Date().toISOString().slice(0, 10),
+                  });
+                  setCustomUrl('');
+                  onNotify({
+                    type: 'success',
+                    message: 'Attached PDF web URL updated successfully.',
+                  });
+                }}
+              >
+                Link URL
+              </SecondaryButton>
+            </div>
+          </div>
         </div>
       </div>
     </div>

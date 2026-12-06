@@ -334,19 +334,19 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
         <button
           type="button"
           onClick={() => setActiveTab('materials')}
-          className={`text-left bg-white border rounded-lg p-4 transition-colors cursor-pointer ${
+          className={`text-left bg-white border rounded-lg p-3.5 sm:p-4 transition-colors cursor-pointer ${
             activeTab === 'materials'
               ? 'border-[#14532D] bg-[#F8FAFC]'
               : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[12px] font-medium text-[#64748B] truncate">
+            <span className="text-[11.5px] sm:text-[12px] font-medium text-[#64748B] truncate">
               Learning Resources
             </span>
             <BookOpen className="w-4 h-4 text-[#14532D] shrink-0" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-[22px] font-semibold text-[#0F172A] tabular-nums leading-none">
+          <div className="mt-2 text-[19px] sm:text-[22px] font-semibold text-[#0F172A] tabular-nums leading-none">
             {totalResources}
           </div>
         </button>
@@ -354,19 +354,19 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
         <button
           type="button"
           onClick={() => setActiveTab('lessons')}
-          className={`text-left bg-white border rounded-lg p-4 transition-colors cursor-pointer ${
+          className={`text-left bg-white border rounded-lg p-3.5 sm:p-4 transition-colors cursor-pointer ${
             activeTab === 'lessons'
               ? 'border-[#14532D] bg-[#F8FAFC]'
               : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[12px] font-medium text-[#64748B] truncate">
+            <span className="text-[11.5px] sm:text-[12px] font-medium text-[#64748B] truncate">
               Published Lessons
             </span>
             <Layers className="w-4 h-4 text-[#14532D] shrink-0" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-[22px] font-semibold text-[#0F172A] tabular-nums leading-none">
+          <div className="mt-2 text-[19px] sm:text-[22px] font-semibold text-[#0F172A] tabular-nums leading-none">
             {publishedLessons}
           </div>
         </button>
@@ -374,19 +374,19 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
         <button
           type="button"
           onClick={() => setActiveTab('assignments')}
-          className={`text-left bg-white border rounded-lg p-4 transition-colors cursor-pointer ${
+          className={`text-left bg-white border rounded-lg p-3.5 sm:p-4 transition-colors cursor-pointer ${
             activeTab === 'assignments'
               ? 'border-[#14532D] bg-[#F8FAFC]'
               : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[12px] font-medium text-[#64748B] truncate">
+            <span className="text-[11.5px] sm:text-[12px] font-medium text-[#64748B] truncate">
               Active Assignments
             </span>
             <ClipboardList className="w-4 h-4 text-[#1E40AF] shrink-0" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-[22px] font-semibold text-[#0F172A] tabular-nums leading-none">
+          <div className="mt-2 text-[19px] sm:text-[22px] font-semibold text-[#0F172A] tabular-nums leading-none">
             {activeAssignments}
           </div>
         </button>
@@ -394,19 +394,19 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
         <button
           type="button"
           onClick={() => setActiveTab('submissions')}
-          className={`text-left bg-white border rounded-lg p-4 transition-colors cursor-pointer ${
+          className={`text-left bg-white border rounded-lg p-3.5 sm:p-4 transition-colors cursor-pointer ${
             activeTab === 'submissions'
               ? 'border-[#14532D] bg-[#F8FAFC]'
               : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[12px] font-medium text-[#64748B] truncate">
+            <span className="text-[11.5px] sm:text-[12px] font-medium text-[#64748B] truncate">
               {isStudentPortal ? 'Pending Review' : 'Pending Submissions'}
             </span>
             <Clock className="w-4 h-4 text-[#92400E] shrink-0" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-[22px] font-semibold text-[#92400E] tabular-nums leading-none">
+          <div className="mt-2 text-[19px] sm:text-[22px] font-semibold text-[#92400E] tabular-nums leading-none">
             {pendingSubmissions}
           </div>
         </button>
@@ -414,19 +414,19 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
         <button
           type="button"
           onClick={() => setActiveTab('submissions')}
-          className={`col-span-2 sm:col-span-1 text-left bg-white border rounded-lg p-4 transition-colors cursor-pointer ${
+          className={`col-span-2 sm:col-span-1 text-left bg-white border rounded-lg p-3.5 sm:p-4 transition-colors cursor-pointer ${
             activeTab === 'submissions'
               ? 'border-[#14532D] bg-[#F8FAFC]'
               : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[12px] font-medium text-[#64748B] truncate">
+            <span className="text-[11.5px] sm:text-[12px] font-medium text-[#64748B] truncate">
               {isStudentPortal ? 'Evaluated Work' : 'Graded Submissions'}
             </span>
             <CheckCircle2 className="w-4 h-4 text-[#14532D] shrink-0" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-[22px] font-semibold text-[#14532D] tabular-nums leading-none">
+          <div className="mt-2 text-[19px] sm:text-[22px] font-semibold text-[#14532D] tabular-nums leading-none">
             {gradedSubmissions}
           </div>
         </button>
@@ -475,7 +475,7 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
 
       {/* Separated LMS Modules Surface */}
       <Surface className="overflow-hidden">
-        <div className="px-5 pt-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/50 flex items-center gap-1 overflow-x-auto">
+        <div className="px-3.5 sm:px-5 pt-2.5 sm:pt-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/50 flex items-center gap-1 overflow-x-auto">
           {moduleTabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -484,7 +484,7 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2.5 text-[13px] font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 text-[12.5px] sm:text-[13px] font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'border-[#14532D] text-[#14532D] bg-white rounded-t-md'
                     : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
@@ -498,7 +498,7 @@ export function LmsView({ currentUser }: { currentUser: PortalUserSession }) {
           })}
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-4 sm:p-6">
           {activeTab === 'materials' && (
             <MaterialsSection
               materials={visibleMaterials}

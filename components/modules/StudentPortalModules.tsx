@@ -96,31 +96,31 @@ export function StudentProfileView({
     .toUpperCase();
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4 relative">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 relative min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={student.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${student.id}`}
             alt={student.name}
             onClick={() => setPhotoModalOpen(true)}
-            className="w-16 h-16 rounded-full object-cover border-2 border-[#14532D] shadow-sm bg-[#F0FDF4] cursor-pointer hover:ring-2 hover:ring-[#14532D] transition-all"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-[#14532D] shadow-sm bg-[#F0FDF4] cursor-pointer hover:ring-2 hover:ring-[#14532D] transition-all shrink-0"
             referrerPolicy="no-referrer"
             title="Click to update photo / ছবি আপলোড বা পরিবর্তন করুন"
           />
           <button
             type="button"
             onClick={() => setPhotoModalOpen(true)}
-            className="absolute left-11 top-10 p-1.5 rounded-full bg-[#14532D] text-white hover:bg-[#114224] shadow-sm border-2 border-white cursor-pointer transition-transform hover:scale-105"
+            className="absolute left-9 top-9 sm:left-11 sm:top-10 p-1.5 rounded-full bg-[#14532D] text-white hover:bg-[#114224] shadow-sm border-2 border-white cursor-pointer transition-transform hover:scale-105"
             title="Change photo / ছবি পরিবর্তন করুন"
             aria-label="Change photo"
           >
-            <Camera className="w-3.5 h-3.5" />
+            <Camera className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           </button>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[12px] font-medium text-[#14532D]">
-                Student Identity &amp; Academic Dossier · {student.id}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="text-[11.5px] sm:text-[12px] font-medium text-[#14532D]">
+                Student Dossier · {student.id}
               </span>
               <button
                 type="button"
@@ -131,34 +131,34 @@ export function StudentProfileView({
                 ছবি পরিবর্তন
               </button>
             </div>
-            <h1 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.02em] mt-0.5">
+            <h1 className="text-[18px] sm:text-[20px] font-semibold text-[#0F172A] tracking-[-0.02em] mt-0.5 truncate">
               {student.name}
             </h1>
-            <p className="text-[12.5px] text-[#64748B] mt-0.5">
+            <p className="text-[12px] sm:text-[12.5px] text-[#64748B] mt-0.5">
               <span className="font-bengali">{student.nameBengali}</span> ·{' '}
               <span className="font-arabic">{student.nameArabic}</span>
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <SecondaryButton onClick={() => setIdModalOpen(true)}>
-            <span className="inline-flex items-center gap-1.5">
-              <IdCard className="w-4 h-4" />
-              Digital ID Card
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+          <SecondaryButton onClick={() => setIdModalOpen(true)} className="w-full sm:w-auto">
+            <span className="inline-flex items-center justify-center gap-1.5">
+              <IdCard className="w-4 h-4 shrink-0" />
+              <span>Digital ID</span>
             </span>
           </SecondaryButton>
-          <PrimaryButton onClick={() => setAdmitModalOpen(true)}>
-            <span className="inline-flex items-center gap-1.5">
-              <FileCheck2 className="w-4 h-4" />
-              Exam Admit Card
+          <PrimaryButton onClick={() => setAdmitModalOpen(true)} className="w-full sm:w-auto">
+            <span className="inline-flex items-center justify-center gap-1.5">
+              <FileCheck2 className="w-4 h-4 shrink-0" />
+              <span>Admit Card</span>
             </span>
           </PrimaryButton>
         </div>
       </div>
 
       {/* Top Quick Facts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard title="Student ID & Roll" value={`${student.id}`} trend={`Class Roll: ${student.rollNo}`} />
         <StatCard
           title="Academic Placement"
@@ -183,9 +183,9 @@ export function StudentProfileView({
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Academic & Personal Details */}
-        <Surface className="p-6 lg:col-span-2 space-y-5">
+        <Surface className="p-4 sm:p-6 lg:col-span-2 space-y-5">
           <SectionHeader
             title="Personal & Academic Profile"
             subtitle="Official verified institutional enrollment record (read-only)"
@@ -255,7 +255,7 @@ export function StudentProfileView({
             {student.documents.length === 0 ? (
               <p className="text-[13px] text-[#64748B]">No documents on file.</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -289,8 +289,8 @@ export function StudentProfileView({
         </Surface>
 
         {/* Right Column: Guardian + Digital ID Preview */}
-        <div className="space-y-6">
-          <Surface className="p-6 space-y-4">
+        <div className="space-y-4 sm:space-y-6">
+          <Surface className="p-4 sm:p-6 space-y-4">
             <SectionHeader title="Guardian &amp; Emergency" subtitle="Registered primary contact" />
             <div className="space-y-3 text-[13px]">
               <div>
@@ -324,14 +324,14 @@ export function StudentProfileView({
 
           {/* Compact Student ID Card Preview */}
           <Surface className="overflow-hidden">
-            <div className="bg-[#14532D] text-white px-5 py-3.5 flex items-center justify-between">
+            <div className="bg-[#14532D] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between">
               <div>
                 <div className="text-[13px] font-bold tracking-[-0.01em]">Mahadush Shaikh Idris Al-Islami</div>
                 <div className="text-[11px] text-[#DCFCE7]">Official Student Identity Card</div>
               </div>
-              <ShieldCheck className="w-4 h-4 text-[#DCFCE7]" />
+              <ShieldCheck className="w-4 h-4 text-[#DCFCE7] shrink-0" />
             </div>
-            <div className="p-5 space-y-4">
+            <div className="p-4 sm:p-5 space-y-4">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] overflow-hidden shrink-0 flex items-center justify-center">
                   {student.avatarUrl ? (
@@ -384,20 +384,20 @@ export function StudentProfileView({
       >
         <div className="space-y-4">
           <div className="border border-[#E2E8F0] rounded-lg overflow-hidden bg-white">
-            <div className="bg-[#14532D] text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-[#14532D] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-[16px] font-bold tracking-[-0.02em]">Mahadush Shaikh Idris Al-Islami</div>
-                <div className="text-[11.5px] text-[#DCFCE7]">
+                <div className="text-[15px] sm:text-[16px] font-bold tracking-[-0.02em]">Mahadush Shaikh Idris Al-Islami</div>
+                <div className="text-[11px] sm:text-[11.5px] text-[#DCFCE7]">
                   Main Campus — Sector 11, Uttara, Dhaka · Student ID
                 </div>
               </div>
-              <div className="text-right text-[11px] text-[#DCFCE7] tabular-nums">
+              <div className="text-right text-[11px] text-[#DCFCE7] tabular-nums shrink-0">
                 <div>{student.academicSession || '2025–2026'}</div>
                 <div className="font-semibold text-white">{student.status}</div>
               </div>
             </div>
 
-            <div className="p-6 space-y-5">
+            <div className="p-4 sm:p-6 space-y-5">
               <div className="flex items-start gap-4">
                 <div className="w-16 h-16 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] overflow-hidden shrink-0 flex items-center justify-center">
                   {student.avatarUrl ? (
@@ -482,7 +482,7 @@ export function StudentProfileView({
         maxWidth="max-w-2xl"
       >
         <div className="space-y-4">
-          <div className="border border-[#E2E8F0] rounded-lg p-6 bg-white space-y-5">
+          <div className="border border-[#E2E8F0] rounded-lg p-4 sm:p-6 bg-white space-y-5">
             <div className="text-center pb-4 border-b border-[#E2E8F0]">
               <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#14532D]">
                 Mahadush Shaikh Idris Al-Islami · Office of the Controller of Examinations
@@ -708,7 +708,7 @@ export function StudentFeesView({
   const totalDue = studentInvoices.reduce((s, inv) => s + Math.max(0, inv.amount - inv.paid), 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div>
         <h2 className="text-[16px] font-semibold text-[#0F172A]">My Fees &amp; Official Receipts</h2>
         <p className="text-[13px] text-[#64748B] mt-0.5">
@@ -716,7 +716,7 @@ export function StudentFeesView({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Total Billed"
           value={formatBDT(totalBilled)}
@@ -737,12 +737,12 @@ export function StudentFeesView({
       </div>
 
       {/* Invoices Table */}
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Tuition &amp; Boarding Invoices"
           subtitle="Current academic session fee invoices and payment allocation"
         />
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           {studentInvoices.length === 0 ? (
             <EmptyState
               icon={CreditCard}
@@ -796,12 +796,12 @@ export function StudentFeesView({
       </Surface>
 
       {/* Payment Receipts History */}
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Payment History &amp; Receipts"
           subtitle="Click any receipt to view or print your official payment confirmation"
         />
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           {studentReceipts.length === 0 ? (
             <EmptyState
               icon={Receipt}
@@ -903,14 +903,14 @@ export function StudentFeesView({
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-between">
+              <div className="p-3.5 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <div className="text-[11.5px] text-[#14532D] font-medium">Amount Received</div>
                   <div className="text-[12px] text-[#475569] mt-0.5">
                     {numberToWordsEn(selectedReceipt.amount)}
                   </div>
                 </div>
-                <div className="text-[20px] font-bold text-[#14532D] tabular-nums">
+                <div className="text-[20px] font-bold text-[#14532D] tabular-nums shrink-0">
                   {formatBDT(selectedReceipt.amount)}
                 </div>
               </div>
@@ -976,8 +976,8 @@ export function StudentAttendanceView({
   const filteredLogs = logs.filter((l) => statusFilter === 'All' || l.status === statusFilter);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-[16px] font-semibold text-[#0F172A]">My Attendance Record</h2>
           <p className="text-[13px] text-[#64748B] mt-0.5">
@@ -985,13 +985,13 @@ export function StudentAttendanceView({
           </p>
         </div>
         {onNavigate && (
-          <PrimaryButton onClick={() => onNavigate('leaves')}>
+          <PrimaryButton onClick={() => onNavigate('leaves')} className="w-full sm:w-auto">
             Apply for Leave
           </PrimaryButton>
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard
           title="Overall Attendance"
           value={`${student.attendanceRate}%`}
@@ -1018,7 +1018,7 @@ export function StudentAttendanceView({
         />
       </div>
 
-      <Surface className="p-6 space-y-4">
+      <Surface className="p-4 sm:p-6 space-y-4">
         <SectionHeader
           title="Daily Roll-Call Log"
           subtitle="Entries posted directly by your Class Teacher or Darul Iqamah supervisor"
@@ -1027,7 +1027,7 @@ export function StudentAttendanceView({
               aria-label="Filter attendance by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-              className={`${inputClassName} w-44`}
+              className={`${inputClassName} w-full sm:w-44`}
             >
               <option value="All">All Statuses</option>
               <option value="Present">Present</option>
@@ -1046,7 +1046,7 @@ export function StudentAttendanceView({
             description="No attendance logs match the selected status filter."
           />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -1146,16 +1146,16 @@ export function StudentHostelView({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-[16px] font-semibold text-[#0F172A]">My Hostel — Darul Iqamah</h2>
           <p className="text-[13px] text-[#64748B] mt-0.5">
             {student.hostelBlock || 'Darul Iqamah'} · Room {roomNo} · {student.hostelBed || 'Bed Assigned'}
           </p>
         </div>
-        <PrimaryButton onClick={() => setRequestModalOpen(true)}>
-          <span className="inline-flex items-center gap-1.5">
+        <PrimaryButton onClick={() => setRequestModalOpen(true)} className="w-full sm:w-auto">
+          <span className="inline-flex items-center justify-center gap-1.5">
             <Plus className="w-4 h-4" />
             Submit Room Request
           </span>
@@ -1168,14 +1168,14 @@ export function StudentHostelView({
           <button
             type="button"
             onClick={() => setFeedbackMessage(null)}
-            className="text-[12px] underline cursor-pointer"
+            className="text-[12px] underline cursor-pointer shrink-0"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Room &amp; Bed Allocation"
           value={`${roomNo} · ${student.hostelBed || 'Assigned'}`}
@@ -1195,9 +1195,9 @@ export function StudentHostelView({
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* Roommates & Bed Roster */}
-        <Surface className="p-6">
+        <Surface className="p-4 sm:p-6">
           <SectionHeader
             title={`Room ${roomNo} Bed Roster`}
             subtitle={
@@ -1216,18 +1216,18 @@ export function StudentHostelView({
                 const isMe = bed.studentId === student.id;
                 return (
                   <div key={bed.id} className="py-3 flex items-center justify-between gap-3 text-[13px]">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="w-8 h-8 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#14532D] shrink-0">
                         <BedDouble className="w-4 h-4" />
                       </div>
-                      <div>
-                        <div className="font-medium text-[#0F172A]">
+                      <div className="min-w-0">
+                        <div className="font-medium text-[#0F172A] truncate">
                           {bed.bedLabel}{' '}
                           {isMe && (
                             <span className="text-[11px] font-semibold text-[#14532D] ml-1">(You)</span>
                           )}
                         </div>
-                        <div className="text-[12px] text-[#64748B]">
+                        <div className="text-[12px] text-[#64748B] truncate">
                           {bed.status === 'Occupied' ? bed.studentName : 'Vacant Bed'}
                         </div>
                       </div>
@@ -1241,7 +1241,7 @@ export function StudentHostelView({
         </Surface>
 
         {/* Room Complaints & Maintenance Requests */}
-        <Surface className="p-6">
+        <Surface className="p-4 sm:p-6">
           <SectionHeader
             title={`Room ${roomNo} Maintenance &amp; Dining Requests`}
             subtitle="Track maintenance or dining requests submitted for your room"

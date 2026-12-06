@@ -137,8 +137,8 @@ export function LibraryView({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Cataloged Kitabs & Volumes"
           value={`${availableCopies} / ${totalCopies}`}
@@ -159,7 +159,7 @@ export function LibraryView({
       </div>
 
       <Surface>
-        <div className="px-6 pt-5 pb-1">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
           <SectionHeader
             title="Kutubkhana — Institutional Library"
             subtitle="Catalog Arabic & general books, track student borrowing, and manage overdue returns"
@@ -202,7 +202,7 @@ export function LibraryView({
           </div>
         </div>
 
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4">
           {requestFeedback && (
             <div
               className={`p-3 rounded-md border text-[13px] flex items-center justify-between gap-2 ${
@@ -215,7 +215,7 @@ export function LibraryView({
               <button
                 type="button"
                 onClick={() => setRequestFeedback(null)}
-                className="text-[12px] underline cursor-pointer"
+                className="text-[12px] underline cursor-pointer shrink-0"
               >
                 Dismiss
               </button>
@@ -228,9 +228,9 @@ export function LibraryView({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search title, author, category, or shelf..."
-                className={`${inputClassName} max-w-sm`}
+                className={`${inputClassName} w-full sm:max-w-sm`}
               />
-              <div className="overflow-x-auto">
+              <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -349,7 +349,7 @@ export function LibraryView({
           )}
 
           {activeTab === 'issues' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -475,7 +475,7 @@ export function LibraryView({
           )}
 
           {activeTab === 'requests' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               {visibleRequests.length === 0 ? (
                 <EmptyState
                   icon={BookOpen}
@@ -748,8 +748,8 @@ export function StudentAffairsView({
   const filtered = erp.studentAffairs.filter((a) => typeFilter === 'All' || a.type === typeFilter);
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Merit & Awards"
           value={erp.studentAffairs.filter((a) => a.type === 'Award').length.toString()}
@@ -769,7 +769,7 @@ export function StudentAffairsView({
         />
       </div>
 
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Student Affairs, Tarbiyah & Conduct"
           subtitle="Awards, counseling sessions, behavior notes, and guardian meetings"
@@ -785,7 +785,7 @@ export function StudentAffairsView({
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className={`${inputClassName} max-w-[220px]`}
+            className={`${inputClassName} w-full sm:max-w-[220px]`}
           >
             <option value="All">All Record Types</option>
             <option value="Award">Award</option>
@@ -804,7 +804,7 @@ export function StudentAffairsView({
               description="Log a merit award, counseling session, or guardian conference."
             />
           ) : (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -990,9 +990,9 @@ export function TasksMeetingsView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <Surface>
-        <div className="px-6 pt-5 pb-1">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
           <SectionHeader
             title="Task Management & Institutional Meetings"
             subtitle="Track departmental action items, deadlines, and Majlis-e-Shura / Academic Council minutes"
@@ -1022,9 +1022,9 @@ export function TasksMeetingsView({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {activeTab === 'tasks' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -1283,8 +1283,8 @@ export function CommunicationCenterView({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Messages Dispatched"
           value={erp.communications.length.toString()}
@@ -1305,9 +1305,9 @@ export function CommunicationCenterView({
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {canSend && (
-          <Surface className="p-6">
+          <Surface className="p-4 sm:p-6">
             <SectionHeader
               title="Dispatch Message"
               subtitle="Send targeted alerts to guardians, teachers, or students"
@@ -1371,7 +1371,7 @@ export function CommunicationCenterView({
           </Surface>
         )}
 
-        <Surface className={`p-6 ${canSend ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+        <Surface className={`p-4 sm:p-6 ${canSend ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
           <SectionHeader
             title="Communication & Delivery Log"
             subtitle="Complete history of manual broadcasts and automated attendance/fee triggers"

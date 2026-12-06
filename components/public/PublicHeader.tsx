@@ -120,11 +120,11 @@ export function PublicHeader() {
       ref={headerRef}
       className="sticky top-0 z-40 bg-white border-b border-[#E5E7EB]"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Area */}
         <Link
           href="/"
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] rounded-[4px]"
+          className="flex items-center gap-2.5 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] rounded-[4px]"
         >
           <span
             aria-hidden="true"
@@ -132,11 +132,11 @@ export function PublicHeader() {
           >
             MSI
           </span>
-          <span className="leading-tight">
-            <span className="block text-[16px] font-semibold text-[#14532D] tracking-[-0.015em]">
+          <span className="leading-tight min-w-0">
+            <span className="block text-[14px] sm:text-[16px] font-semibold text-[#14532D] tracking-[-0.015em] truncate">
               {data.contactInfo.institutionName}
             </span>
-            <span className="hidden sm:block text-[11px] text-[#6B7280] font-normal">
+            <span className="hidden sm:block text-[11px] text-[#6B7280] font-normal truncate">
               {data.contactInfo.tagline}
             </span>
           </span>
@@ -223,7 +223,7 @@ export function PublicHeader() {
           </Link>
           <Link
             href="/portal"
-            className="inline-flex items-center justify-center px-4 py-2 text-[13px] font-medium text-[#14532D] border border-[#14532D] hover:bg-[#F2F7F4] rounded-[5px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] focus-visible:ring-offset-1"
+            className="hidden lg:inline-flex items-center justify-center px-4 py-2 text-[13px] font-medium text-[#14532D] border border-[#14532D] hover:bg-[#F2F7F4] rounded-[5px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] focus-visible:ring-offset-1"
           >
             Portal Login
           </Link>
@@ -303,14 +303,14 @@ export function PublicHeader() {
               <Link
                 href="/admission"
                 onClick={() => setMobileOpen(false)}
-                className="block w-full text-center px-4 py-2.5 text-[13.5px] font-medium text-white bg-[#14532D] rounded-[5px]"
+                className="block w-full text-center px-4 py-2.5 text-[13.5px] font-medium text-white bg-[#14532D] hover:bg-[#114224] rounded-[5px] transition-colors"
               >
                 Apply for Admission
               </Link>
               <Link
                 href="/portal"
                 onClick={() => setMobileOpen(false)}
-                className="block w-full text-center px-4 py-2 text-[13px] font-medium text-white bg-[#14532D] rounded-[5px]"
+                className="block w-full text-center px-4 py-2 text-[13px] font-medium text-[#14532D] border border-[#14532D] hover:bg-[#F2F7F4] rounded-[5px] transition-colors"
               >
                 Portal Login
               </Link>

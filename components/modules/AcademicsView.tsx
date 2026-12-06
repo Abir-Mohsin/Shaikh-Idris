@@ -184,9 +184,9 @@ export function AcademicsView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <Surface>
-        <div className="px-6 pt-5 pb-1">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
           <SectionHeader
             title={
               isStudentPortal && activeStudent
@@ -224,9 +224,9 @@ export function AcademicsView({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {effectiveTab === 'streams' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -263,7 +263,7 @@ export function AcademicsView({
           )}
 
           {effectiveTab === 'programs' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -300,7 +300,7 @@ export function AcademicsView({
           )}
 
           {effectiveTab === 'classes' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -338,7 +338,7 @@ export function AcademicsView({
                     aria-label="Filter subjects by stream"
                     value={streamFilter}
                     onChange={(e) => setStreamFilter(e.target.value)}
-                    className={`${inputClassName} max-w-[220px]`}
+                    className={`${inputClassName} w-full sm:max-w-[220px]`}
                   >
                     <option value="All">All Education Streams</option>
                     {EDUCATION_STREAMS.map((st) => (
@@ -349,7 +349,7 @@ export function AcademicsView({
                   </select>
                 </div>
               )}
-              <div className="overflow-x-auto">
+              <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -407,12 +407,12 @@ export function AcademicsView({
                   <span>{routineSuccess}</span>
                 </div>
               )}
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
                 <select
                   aria-label="Filter routine by day"
                   value={dayFilter}
                   onChange={(e) => setDayFilter(e.target.value)}
-                  className={`${inputClassName} max-w-[190px]`}
+                  className={`${inputClassName} w-full sm:max-w-[190px]`}
                 >
                   <option value="All">All Teaching Days</option>
                   {DAYS_OF_WEEK.map((d) => (
@@ -427,7 +427,7 @@ export function AcademicsView({
                   </span>
                 )}
               </div>
-              <div className="overflow-x-auto">
+              <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -555,7 +555,7 @@ export function AcademicsView({
           )}
 
           {effectiveTab === 'teachers' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">

@@ -254,7 +254,7 @@ function MadrasaAppShell() {
   }
 
   return (
-    <div dir="ltr" className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex">
+    <div dir="ltr" className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex overflow-x-clip">
       <Sidebar
         activeModule={effectiveModule}
         activeFinanceSection={activeFinanceSection}
@@ -285,7 +285,7 @@ function MadrasaAppShell() {
           onSelectStudent={handleSelectStudentFromAnywhere}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 px-3.5 py-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto min-w-0">
           {effectiveModule === 'dashboard' && (
             <DashboardView
               academicYear={academicYear}

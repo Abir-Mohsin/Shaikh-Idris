@@ -240,17 +240,17 @@ export function WebsiteCmsView({
   const campusNames = data.contactInfo.campuses.map((c) => c.name);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <SectionHeader
         title="Website CMS"
         subtitle="Manage public notices, homepage banners, programs, results, and web submissions."
         action={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <select
               aria-label="Active CMS Actor"
               value={data.activeAdminActor}
               onChange={(e) => setActiveAdminActor(e.target.value as AdminRole)}
-              className={`${inputClassName} w-auto py-1.5 text-[12.5px]`}
+              className={`${inputClassName} w-full sm:w-auto py-1.5 text-[12.5px]`}
             >
               {ADMIN_ROLES.map((role) => (
                 <option key={role} value={role}>
@@ -281,7 +281,7 @@ export function WebsiteCmsView({
       />
 
       {/* 4 Compact Clickable Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <button
           type="button"
           onClick={() => setActiveSection('notices')}
@@ -427,7 +427,7 @@ export function WebsiteCmsView({
         </nav>
 
         {/* Active CMS Section Panel */}
-        <div className="flex-1 min-w-0 p-5 sm:p-6">
+        <div className="flex-1 min-w-0 p-4 sm:p-6">
           {activeSection === 'hero' && (
             <HeroSection
               slides={data.heroSlides}

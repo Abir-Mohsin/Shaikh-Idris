@@ -114,14 +114,14 @@ export function AccountsOfficerDashboard({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em] leading-snug">
             Accounts &amp; Treasury Workspace
           </h2>
-          <p className="text-[13px] text-[#64748B] mt-0.5">
+          <p className="text-[12.5px] sm:text-[13px] text-[#64748B] mt-0.5 truncate">
             {academicYear} · {currentUser.department ?? 'Finance & Accounts'} ·{' '}
             {trialBalance.isBalanced
               ? 'Trial Balance Balanced (DR = CR)'
@@ -129,7 +129,7 @@ export function AccountsOfficerDashboard({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <SecondaryButton onClick={() => onSelectFinanceSection('vouchers')}>
             Voucher Register
           </SecondaryButton>
@@ -141,9 +141,9 @@ export function AccountsOfficerDashboard({
 
       {/* Period Lock Notice */}
       {erp.financialPeriodClosed && (
-        <div className="px-4 py-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex items-center justify-between gap-3 text-[13px] text-[#92400E]">
-          <div className="flex items-center gap-2 font-medium">
-            <Lock className="w-4 h-4 shrink-0" />
+        <div className="px-3.5 sm:px-4 py-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-[12.5px] sm:text-[13px] text-[#92400E]">
+          <div className="flex items-start sm:items-center gap-2 font-medium">
+            <Lock className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0" />
             <span>
               Fiscal Period Closed — New voucher postings, fee collections, and payroll disbursements are temporarily locked.
             </span>
@@ -151,7 +151,7 @@ export function AccountsOfficerDashboard({
           <button
             type="button"
             onClick={() => onSelectFinanceSection('reports')}
-            className="text-[12.5px] font-semibold underline shrink-0 cursor-pointer"
+            className="text-[12.5px] font-semibold underline shrink-0 self-start sm:self-auto cursor-pointer"
           >
             View Statements
           </button>
@@ -159,11 +159,11 @@ export function AccountsOfficerDashboard({
       )}
 
       {/* 4 Financial KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <button
           type="button"
           onClick={() => onSelectFinanceSection('cashbank')}
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="Cash & Bank Position"
@@ -176,7 +176,7 @@ export function AccountsOfficerDashboard({
         <button
           type="button"
           onClick={() => onSelectFinanceSection('fees')}
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="Fee Collected (Cycle)"
@@ -188,7 +188,7 @@ export function AccountsOfficerDashboard({
         <button
           type="button"
           onClick={() => onSelectFinanceSection('fees')}
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="Outstanding Receivables"
@@ -205,7 +205,7 @@ export function AccountsOfficerDashboard({
         <button
           type="button"
           onClick={() => onSelectFinanceSection('expenses')}
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="YTD Institutional Expenses"
@@ -217,8 +217,8 @@ export function AccountsOfficerDashboard({
       </div>
 
       {/* Middle Row: Fee Collection Queue + Treasury & Shariah Funds */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-7 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-7 p-4 sm:p-6">
           <SectionHeader
             title="Student Fee Collection Queue"
             subtitle="Overdue, partial, and pending invoices ready for counter receipt"
@@ -233,13 +233,13 @@ export function AccountsOfficerDashboard({
             }
           />
 
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
             {unpaidQueue.length === 0 ? (
               <p className="py-8 text-center text-[13px] text-[#64748B]">
                 All active student fee invoices are settled.
               </p>
             ) : (
-              <table className="w-full text-left border-collapse">
+              <table className="w-full text-left border-collapse min-w-[480px]">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
                     <th className="py-2 pr-3 font-medium">Invoice &amp; Due</th>
@@ -294,7 +294,7 @@ export function AccountsOfficerDashboard({
           </div>
         </Surface>
 
-        <Surface className="lg:col-span-5 p-6">
+        <Surface className="lg:col-span-5 p-4 sm:p-6">
           <SectionHeader
             title="Cash, Bank & Fund Balances"
             subtitle="Liquid treasury accounts and Shariah fund reserves"
@@ -354,8 +354,8 @@ export function AccountsOfficerDashboard({
       </div>
 
       {/* Bottom Row: Recent Vouchers + Quick Treasury Actions & Payroll */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-7 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-7 p-4 sm:p-6">
           <SectionHeader
             title="Recent Institutional Vouchers"
             subtitle="Latest accounting entries across receipts, expenses, and payroll"
@@ -370,8 +370,8 @@ export function AccountsOfficerDashboard({
             }
           />
 
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[480px]">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
                   <th className="py-2 pr-3 font-medium">Voucher</th>
@@ -416,7 +416,7 @@ export function AccountsOfficerDashboard({
           </div>
         </Surface>
 
-        <Surface className="lg:col-span-5 p-6">
+        <Surface className="lg:col-span-5 p-4 sm:p-6">
           <SectionHeader
             title="Treasury Shortcuts & Payroll"
             subtitle="Direct jump to daily accounting operations"

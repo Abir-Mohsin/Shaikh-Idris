@@ -447,8 +447,8 @@ export function MaterialsSection({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-56 sm:w-64">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative w-full sm:w-64">
             <Search
               className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
@@ -472,7 +472,7 @@ export function MaterialsSection({
               setFormatFilter(e.target.value);
               setPage(1);
             }}
-            className={`${inputClassName} w-32 py-1.5 text-[12.5px]`}
+            className={`${inputClassName} w-full sm:w-32 py-1.5 text-[12.5px]`}
           >
             <option value="All">All Formats</option>
             {LMS_FORMAT_OPTIONS.map((fmt) => (
@@ -489,7 +489,7 @@ export function MaterialsSection({
               setInstructorFilter(e.target.value);
               setPage(1);
             }}
-            className={`${inputClassName} w-44 py-1.5 text-[12.5px]`}
+            className={`${inputClassName} w-full sm:w-44 py-1.5 text-[12.5px]`}
           >
             <option value="All">All Instructors</option>
             {instructors.map((ins) => (
@@ -499,8 +499,8 @@ export function MaterialsSection({
             ))}
           </select>
 
-          <div className="inline-flex items-center gap-1.5">
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 w-full sm:w-auto">
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#64748B] shrink-0" aria-hidden="true" />
             <select
               aria-label="Sort resources"
               value={sortBy}
@@ -509,7 +509,7 @@ export function MaterialsSection({
                   e.target.value as 'date-desc' | 'date-asc' | 'title-asc' | 'format-asc'
                 )
               }
-              className={`${inputClassName} w-36 py-1.5 text-[12.5px]`}
+              className={`${inputClassName} w-full sm:w-36 py-1.5 text-[12.5px]`}
             >
               <option value="date-desc">Newest First</option>
               <option value="date-asc">Oldest First</option>
@@ -748,7 +748,7 @@ export function LessonsSection({
           </div>
         )}
 
-        <div className="relative w-56 sm:w-64">
+        <div className="relative w-full sm:w-64">
           <Search
             className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
@@ -977,7 +977,7 @@ export function AssignmentsSection({
           ))}
         </div>
 
-        <div className="relative w-56 sm:w-64">
+        <div className="relative w-full sm:w-64">
           <Search
             className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
@@ -1247,7 +1247,7 @@ export function SubmissionsSection({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <select
             aria-label="Filter submissions by assignment"
             value={selectedAssignmentId}
@@ -1255,7 +1255,7 @@ export function SubmissionsSection({
               onAssignmentFilterChange(e.target.value);
               setPage(1);
             }}
-            className={`${inputClassName} w-56 py-1.5 text-[12.5px]`}
+            className={`${inputClassName} w-full sm:w-56 py-1.5 text-[12.5px]`}
           >
             <option value="All">All Assignments</option>
             {assignments.map((a) => (
@@ -1266,7 +1266,7 @@ export function SubmissionsSection({
           </select>
 
           {canGrade && (
-            <div className="relative w-52 sm:w-60">
+            <div className="relative w-full sm:w-60">
               <Search
                 className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"

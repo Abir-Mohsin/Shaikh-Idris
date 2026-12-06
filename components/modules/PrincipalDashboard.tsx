@@ -172,19 +172,19 @@ export function PrincipalDashboard({
   );
 
   return (
-    <div className="space-y-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="space-y-4 sm:space-y-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       {/* Executive Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em] leading-snug">
             Principal&apos;s Office
           </h2>
-          <p className="text-[13px] text-[#64748B] mt-0.5">
+          <p className="text-[12.5px] sm:text-[13px] text-[#64748B] mt-0.5 truncate">
             {academicYear} · {currentUser.name} · Institutional Oversight &amp; Approvals
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <SecondaryButton onClick={() => onNavigate('admissions')}>
             Admissions ({pendingAdmissionsCount})
           </SecondaryButton>
@@ -199,9 +199,9 @@ export function PrincipalDashboard({
 
       {/* Period Lock Notice */}
       {erp.financialPeriodClosed && (
-        <div className="px-4 py-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex items-center justify-between gap-3 text-[13px] text-[#92400E]">
-          <div className="flex items-center gap-2 font-medium">
-            <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <div className="px-3.5 sm:px-4 py-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-[12.5px] sm:text-[13px] text-[#92400E]">
+          <div className="flex items-start sm:items-center gap-2 font-medium">
+            <Lock className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
             <span>
               Fiscal Period Closed — Voucher postings and approvals are paused until reopened in Settings &amp; Audit.
             </span>
@@ -209,7 +209,7 @@ export function PrincipalDashboard({
           <button
             type="button"
             onClick={() => onNavigate('settings')}
-            className="text-[12.5px] font-semibold underline shrink-0 cursor-pointer"
+            className="text-[12.5px] font-semibold underline shrink-0 self-start sm:self-auto cursor-pointer"
           >
             Governance Settings
           </button>
@@ -217,7 +217,7 @@ export function PrincipalDashboard({
       )}
 
       {actionNotice && (
-        <div className="px-4 py-2.5 bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg flex items-center justify-between gap-3 text-[13px] text-[#14532D]">
+        <div className="px-3.5 sm:px-4 py-2.5 bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg flex items-center justify-between gap-3 text-[12.5px] sm:text-[13px] text-[#14532D]">
           <span>{actionNotice}</span>
           <button
             type="button"
@@ -230,11 +230,11 @@ export function PrincipalDashboard({
       )}
 
       {/* 4 Primary Executive KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <button
           type="button"
           onClick={() => onNavigate('students')}
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="Enrolled Students"
@@ -247,7 +247,7 @@ export function PrincipalDashboard({
         <button
           type="button"
           onClick={() => onSelectFinanceSection('reports')}
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="YTD Net Surplus"
@@ -259,7 +259,7 @@ export function PrincipalDashboard({
         <button
           type="button"
           onClick={() => onSelectFinanceSection('funds')}
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="Treasury & Shariah Reserves"
@@ -275,7 +275,7 @@ export function PrincipalDashboard({
               ? onSelectFinanceSection('vouchers')
               : onNavigate('admissions')
           }
-          className="text-left block w-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="text-left block w-full h-full rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
         >
           <StatCard
             title="Executive Action Queue"
@@ -287,8 +287,8 @@ export function PrincipalDashboard({
       </div>
 
       {/* Middle Row: Executive Approval Center + Finance Checker Summary */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-7 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-7 p-4 sm:p-6">
           <SectionHeader
             title="Executive Approval Center"
             subtitle="Pending vouchers, verified exam results, admissions, purchase requests, and leaves"
@@ -488,7 +488,7 @@ export function PrincipalDashboard({
         </Surface>
 
         {/* Read-Only Finance & Accounts Checker Oversight */}
-        <Surface className="lg:col-span-5 p-6">
+        <Surface className="lg:col-span-5 p-4 sm:p-6">
           <SectionHeader
             title="Accounts & Treasury Oversight"
             subtitle="Read-only Maker-Checker audit · Cashier entries restricted to Accounts Officer"
@@ -571,8 +571,8 @@ export function PrincipalDashboard({
       </div>
 
       {/* Bottom Row: Campus & Stream Summary + Shura Tasks + Notices */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-5 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-5 p-4 sm:p-6">
           <SectionHeader
             title="Academic Streams & Campus Summary"
             subtitle={`Staff present today: ${staffPresentToday}/${erp.staff.length} · Hostel occupancy: ${occupiedBeds}/${totalBeds}`}
@@ -622,7 +622,7 @@ export function PrincipalDashboard({
           )}
         </Surface>
 
-        <Surface className="lg:col-span-4 p-6">
+        <Surface className="lg:col-span-4 p-4 sm:p-6">
           <SectionHeader
             title="Majlis-e-Shura & Action Items"
             subtitle="Delegated departmental tasks & council minutes"
@@ -645,7 +645,7 @@ export function PrincipalDashboard({
               openTasks.slice(0, 4).map((task) => (
                 <div key={task.id} className="py-2.5 first:pt-1 last:pb-1">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="text-[13px] font-medium text-[#0F172A] leading-snug">
+                    <div className="text-[13px] font-medium text-[#0F172A] leading-snug min-w-0">
                       {task.title}
                     </div>
                     <StatusLabel status={task.priority === 'High' ? 'Overdue' : 'Scheduled'} label={task.priority} />
@@ -659,7 +659,7 @@ export function PrincipalDashboard({
           </div>
         </Surface>
 
-        <Surface className="lg:col-span-3 p-6">
+        <Surface className="lg:col-span-3 p-4 sm:p-6">
           <SectionHeader
             title="Active Notices"
             subtitle="Institutional circulars"

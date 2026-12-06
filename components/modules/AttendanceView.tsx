@@ -123,21 +123,21 @@ export function AttendanceView({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <StatCard title="Present" value={summary.Present.toString()} trend="Marked for selected date" tone="success" />
         <StatCard title="Absent" value={summary.Absent.toString()} trend="Triggers guardian notice" tone={summary.Absent > 0 ? 'warning' : 'neutral'} />
         <StatCard title="Late" value={summary.Late.toString()} trend="After assembly bell" />
         <StatCard title="Leave / Excused" value={(summary.Leave + summary.Excused).toString()} trend="Approved exemptions" />
       </div>
 
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Student Daily Attendance Register"
           subtitle="Persists directly to Student 360° logs, recalculates rates, and prevents duplicate date records"
           action={
             canEdit ? (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <SecondaryButton onClick={handleMarkAllPresent}>Mark All Present</SecondaryButton>
                 <PrimaryButton onClick={handleSave}>Save Attendance</PrimaryButton>
               </div>
@@ -145,8 +145,8 @@ export function AttendanceView({
           }
         />
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <input
               type="date"
               aria-label="Attendance date"
@@ -155,7 +155,7 @@ export function AttendanceView({
                 setDate(e.target.value);
                 setSavedMessage('');
               }}
-              className="px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors tabular-nums"
+              className="flex-1 sm:flex-none px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors tabular-nums"
             />
             <span className="text-[12px] text-[#64748B] whitespace-nowrap">
               {formatPortalDate(date, calendarMode)}
@@ -164,7 +164,7 @@ export function AttendanceView({
               aria-label="Filter by Education Stream"
               value={streamFilter}
               onChange={(e) => setStreamFilter(e.target.value)}
-              className="px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors min-w-[190px]"
+              className="w-full sm:w-auto sm:min-w-[190px] px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors"
             >
               <option value="All">All Education Streams</option>
               {EDUCATION_STREAMS.map((st) => (
@@ -182,7 +182,7 @@ export function AttendanceView({
           )}
         </div>
 
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -303,8 +303,8 @@ export function StaffAttendanceView({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Total Faculty & Staff"
           value={erp.staff.length.toString()}
@@ -325,14 +325,14 @@ export function StaffAttendanceView({
         />
       </div>
 
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Faculty & Staff Attendance Register"
           subtitle="Daily check-in tracking across Kitab, Hifz, General Education, and Administration"
         />
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <input
               type="date"
               aria-label="Staff attendance date"
@@ -341,13 +341,13 @@ export function StaffAttendanceView({
                 setDate(e.target.value);
                 setFeedback('');
               }}
-              className="px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors tabular-nums"
+              className="w-full sm:w-auto px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors tabular-nums"
             />
             <select
               aria-label="Filter by Department"
               value={deptFilter}
               onChange={(e) => setDeptFilter(e.target.value)}
-              className="px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors min-w-[190px]"
+              className="w-full sm:w-auto sm:min-w-[190px] px-3 py-2 text-[13px] text-[#0F172A] bg-white border border-[#E2E8F0] rounded-md focus:outline-none focus:border-[#14532D] transition-colors"
             >
               <option value="All">All Departments</option>
               {departments.map((d) => (
@@ -362,7 +362,7 @@ export function StaffAttendanceView({
           )}
         </div>
 
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -533,8 +533,8 @@ export function LeaveManagementView({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Pending Approvals"
           value={scopedAllRequests.filter((l) => l.status === 'Pending').length.toString()}
@@ -554,7 +554,7 @@ export function LeaveManagementView({
         />
       </div>
 
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Leave Management & Approvals"
           subtitle="Submit student/guardian or staff leave requests and process official approvals"
@@ -570,7 +570,7 @@ export function LeaveManagementView({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className={`${inputClassName} max-w-[190px]`}
+            className={`${inputClassName} w-full sm:max-w-[190px]`}
           >
             <option value="All">All Statuses</option>
             <option value="Pending">Pending</option>
@@ -587,7 +587,7 @@ export function LeaveManagementView({
               description="Submit a new leave request or clear your status filter."
             />
           ) : (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">

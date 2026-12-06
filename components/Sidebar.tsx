@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowLeftRight,
   BookOpen,
   Building2,
   CalendarCheck,
@@ -93,6 +94,7 @@ export function Sidebar({
   hiddenModules = [],
   onSelectModule,
   onSelectFinanceSection,
+  onOpenPortalSwitcher,
   mobileOpen,
   onCloseMobile,
 }: {
@@ -134,7 +136,7 @@ export function Sidebar({
       className="flex flex-col h-full bg-white border-r border-[#E2E8F0]"
     >
       {/* Institutional Brand & Active Workspace */}
-      <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-start justify-between gap-2">
+      <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
         <div className="min-w-0">
           <button
             type="button"
@@ -157,7 +159,7 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close navigation"
-          className="lg:hidden p-1 text-[#64748B] hover:text-[#0F172A]"
+          className="lg:hidden w-8 h-8 flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] shrink-0 cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -189,7 +191,7 @@ export function Sidebar({
                           setManualFinanceToggle(!financeExpanded);
                         }
                       }}
-                      className={`w-full text-left px-3 py-2 text-[13px] rounded-md transition-colors cursor-pointer whitespace-nowrap flex items-center justify-between gap-2 ${
+                      className={`w-full text-left px-3 py-2.5 lg:py-2 text-[13.5px] lg:text-[13px] rounded-md transition-colors cursor-pointer whitespace-nowrap flex items-center justify-between gap-2 ${
                         isActive
                           ? 'bg-[#F0FDF4] text-[#14532D] font-semibold'
                           : 'text-[#334155] hover:text-[#0F172A] hover:bg-[#F8FAFC] font-medium'
@@ -225,7 +227,7 @@ export function Sidebar({
                                 onSelectFinanceSection(sub.id);
                                 onCloseMobile();
                               }}
-                              className={`w-full text-left px-2.5 py-1.5 text-[12px] rounded-md transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                              className={`w-full text-left px-2.5 py-2 lg:py-1.5 text-[12.5px] lg:text-[12px] rounded-md transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                                 isSubActive
                                   ? 'bg-[#F0FDF4] text-[#14532D] font-semibold'
                                   : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] font-normal'
@@ -250,7 +252,7 @@ export function Sidebar({
                     onSelectModule(item.id);
                     onCloseMobile();
                   }}
-                  className={`w-full text-left px-3 py-2 text-[13px] rounded-md transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2.5 ${
+                  className={`w-full text-left px-3 py-2.5 lg:py-2 text-[13.5px] lg:text-[13px] rounded-md transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2.5 ${
                     isActive
                       ? 'bg-[#F0FDF4] text-[#14532D] font-semibold'
                       : 'text-[#334155] hover:text-[#0F172A] hover:bg-[#F8FAFC] font-medium'
@@ -266,8 +268,21 @@ export function Sidebar({
       </nav>
 
       {/* Institutional Footer */}
-      <div className="px-5 py-3.5 border-t border-[#E2E8F0] text-[11.5px] text-[#64748B] space-y-1">
-        <div>
+      <div className="px-4 sm:px-5 py-3.5 border-t border-[#E2E8F0] text-[11.5px] text-[#64748B] space-y-2">
+        {onOpenPortalSwitcher && (
+          <button
+            type="button"
+            onClick={() => {
+              onCloseMobile();
+              onOpenPortalSwitcher();
+            }}
+            className="lg:hidden w-full flex items-center justify-center gap-2 px-3 py-2 text-[12.5px] font-medium text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md hover:bg-[#F1F5F9] transition-colors cursor-pointer"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5 text-[#14532D]" />
+            <span>Switch Portal / Role</span>
+          </button>
+        )}
+        <div className="flex items-center justify-between gap-2">
           <Link href="/" className="text-[12.5px] font-semibold text-[#14532D] hover:underline">
             {t.publicSiteLink}
           </Link>
@@ -286,11 +301,11 @@ export function Sidebar({
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/30"
+            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative w-64 max-w-[82vw] h-full z-10">
+          <aside className="relative w-[272px] max-w-[85vw] h-full z-10 shadow-xl">
             {navContent}
           </aside>
         </div>

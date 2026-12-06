@@ -95,18 +95,18 @@ export function AcademicCoordinatorDashboard({
     examsToVerify.length + pendingSubmissions.length + pendingStudentLeaves.length;
 
   return (
-    <div className="space-y-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="space-y-4 sm:space-y-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#0F172A] tracking-[-0.015em] leading-snug">
             Academic Affairs Office
           </h2>
-          <p className="text-[13px] text-[#64748B] mt-0.5">
+          <p className="text-[12.5px] sm:text-[13px] text-[#64748B] mt-0.5 truncate">
             {academicYear} · {currentUser.name} · Curriculum, LMS, Examinations &amp; Hifz Coordination
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <SecondaryButton onClick={() => onNavigate('academics')}>
             Academics &amp; Routine
           </SecondaryButton>
@@ -120,11 +120,11 @@ export function AcademicCoordinatorDashboard({
       </div>
 
       {/* 4 Focused Academic KPIs (Zero Financial / Admission Clutter) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <button
           type="button"
           onClick={() => onNavigate('attendance')}
-          className="text-left cursor-pointer focus:outline-none"
+          className="text-left block w-full h-full cursor-pointer focus:outline-none"
         >
           <StatCard
             title="Enrolled Students & Attendance"
@@ -137,7 +137,7 @@ export function AcademicCoordinatorDashboard({
         <button
           type="button"
           onClick={() => onNavigate('academics')}
-          className="text-left cursor-pointer focus:outline-none"
+          className="text-left block w-full h-full cursor-pointer focus:outline-none"
         >
           <StatCard
             title="Curriculum & Class Routine"
@@ -149,11 +149,11 @@ export function AcademicCoordinatorDashboard({
         <button
           type="button"
           onClick={() => onNavigate('lms')}
-          className="text-left cursor-pointer focus:outline-none"
+          className="text-left block w-full h-full cursor-pointer focus:outline-none"
         >
           <StatCard
             title="LMS & Pending Grading"
-            value={`${publishedLessons} Lessons · ${activeAssignments} Active`}
+            value={`${publishedLessons}L · ${activeAssignments}A`}
             trend={`${pendingSubmissions.length} submission(s) awaiting grading`}
             tone={pendingSubmissions.length > 0 ? 'warning' : 'success'}
           />
@@ -162,7 +162,7 @@ export function AcademicCoordinatorDashboard({
         <button
           type="button"
           onClick={() => onNavigate('examinations')}
-          className="text-left cursor-pointer focus:outline-none"
+          className="text-left block w-full h-full cursor-pointer focus:outline-none"
         >
           <StatCard
             title="Exams & Hifz Oversight"
@@ -174,8 +174,8 @@ export function AcademicCoordinatorDashboard({
       </div>
 
       {/* Main Workspace Split: Academic Action Queue + Stream & Curriculum Coverage */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-7 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-7 p-4 sm:p-6">
           <SectionHeader
             title="Academic Verification & Coordination Queue"
             subtitle="Exam verifications, LMS grading backlog, and student leave approvals"
@@ -311,7 +311,7 @@ export function AcademicCoordinatorDashboard({
           </div>
         </Surface>
 
-        <Surface className="lg:col-span-5 p-6">
+        <Surface className="lg:col-span-5 p-4 sm:p-6">
           <SectionHeader
             title="Stream & Curriculum Coverage"
             subtitle="Live student enrollment and Kitab/subject allocation per stream"
@@ -325,7 +325,7 @@ export function AcademicCoordinatorDashboard({
               </button>
             }
           />
-          <div className="mt-5 space-y-3.5">
+          <div className="mt-4 sm:mt-5 space-y-3.5">
             {streamCoverage.map((stream) => {
               const barWidth =
                 stream.studentsCount > 0
@@ -358,8 +358,8 @@ export function AcademicCoordinatorDashboard({
       </div>
 
       {/* Bottom Split: Examination Governance Pipeline + Hifz & Academic Notices */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Surface className="lg:col-span-6 p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <Surface className="lg:col-span-6 p-4 sm:p-6">
           <SectionHeader
             title="Examination Governance Pipeline"
             subtitle="Schedules verified here route to the Principal for final approval & publication"
@@ -395,7 +395,7 @@ export function AcademicCoordinatorDashboard({
           </div>
         </Surface>
 
-        <Surface className="lg:col-span-6 p-6">
+        <Surface className="lg:col-span-6 p-4 sm:p-6">
           <SectionHeader
             title="Daily Hifz Progress & Notices"
             subtitle="Recent Sabaq/Manzil evaluations and active academic circulars"

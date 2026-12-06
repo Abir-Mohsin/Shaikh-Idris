@@ -120,7 +120,7 @@ export function HrPayrollView({ currentUser }: { currentUser: PortalUserSession 
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {erp.financialPeriodClosed && (
         <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-3 flex items-center gap-2.5 text-[13px] text-[#92400E]">
           <Lock className="w-4 h-4 shrink-0" />
@@ -130,7 +130,7 @@ export function HrPayrollView({ currentUser }: { currentUser: PortalUserSession 
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Active Faculty & Staff"
           value={erp.staff.length.toString()}
@@ -150,18 +150,18 @@ export function HrPayrollView({ currentUser }: { currentUser: PortalUserSession 
         />
       </div>
 
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Faculty & Staff Directory & Payroll"
           subtitle="Manage Ustadhs, teachers, administrative personnel, and double-entry salary disbursement"
           action={
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               {canDisburseFinance && (
                 <select
                   aria-label="Payroll Payment Account"
                   value={salaryPaymentMode}
                   onChange={(e) => setSalaryPaymentMode(e.target.value as PaymentMode)}
-                  className={`${inputClassName} py-1.5 w-48`}
+                  className={`${inputClassName} py-1.5 w-full sm:w-48`}
                 >
                   <option value="Islami Bank">1102 — Islami Bank</option>
                   <option value="Cash">1101 — Cash Counter</option>
@@ -177,7 +177,7 @@ export function HrPayrollView({ currentUser }: { currentUser: PortalUserSession 
             </div>
           }
         />
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-4 sm:mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -419,8 +419,8 @@ export function HostelView({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Hostel Blocks & Rooms"
           value={`${erp.hostelRooms.length} Rooms`}
@@ -440,7 +440,7 @@ export function HostelView({
       </div>
 
       <Surface>
-        <div className="px-6 pt-5 pb-1">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
           <SectionHeader
             title="Darul Iqamah — Hostel & Boarding Management"
             subtitle="Single-occupancy bed enforcement, room rosters, meal plans, and maintenance logs"
@@ -470,9 +470,9 @@ export function HostelView({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {activeTab === 'beds' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -546,7 +546,7 @@ export function HostelView({
           )}
 
           {activeTab === 'rooms' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -581,7 +581,7 @@ export function HostelView({
           )}
 
           {activeTab === 'complaints' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -780,7 +780,7 @@ export function InventoryView({ currentUser }: { currentUser: PortalUserSession 
 
   return (
     <Surface>
-      <div className="px-6 pt-5 pb-1">
+      <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
         <SectionHeader
           title="Institutional Inventory & Procurement"
           subtitle="Track Kitab stock, hostel kitchen provisions, classroom assets, and purchase approvals"
@@ -809,9 +809,9 @@ export function InventoryView({ currentUser }: { currentUser: PortalUserSession 
         </div>
       </div>
 
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         {activeTab === 'stock' && (
-          <div className="overflow-x-auto">
+          <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -877,7 +877,7 @@ export function InventoryView({ currentUser }: { currentUser: PortalUserSession 
         )}
 
         {activeTab === 'procurement' && (
-          <div className="overflow-x-auto">
+          <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -1196,7 +1196,7 @@ export function ReportsView({ currentUser }: { currentUser: PortalUserSession })
   ];
 
   return (
-    <Surface className="p-6">
+    <Surface className="p-4 sm:p-6">
       <SectionHeader
         title="Institutional Reports Center"
         subtitle={`Export authorized live CSV registers · Requested by ${currentUser.name}`}
@@ -1294,8 +1294,8 @@ export function NoticesView({
   };
 
   return (
-    <div className="space-y-6">
-      <Surface className="p-6">
+    <div className="space-y-4 sm:space-y-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Institutional Notice Board"
           subtitle="Official Bengali, Arabic, and English announcements for students, guardians, and faculty"
@@ -1314,7 +1314,7 @@ export function NoticesView({
             aria-label="Filter notices by audience"
             value={audienceFilter}
             onChange={(e) => setAudienceFilter(e.target.value)}
-            className={`${inputClassName} max-w-[220px]`}
+            className={`${inputClassName} w-full sm:max-w-[220px]`}
           >
             <option value="All">All Audiences</option>
             <option value="Students & Guardians">Students &amp; Guardians</option>
@@ -1472,9 +1472,9 @@ export function SettingsView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <Surface>
-        <div className="px-6 pt-5 pb-1">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
           <SectionHeader
             title="System Settings, RBAC Governance & Audit Trail"
             subtitle="Institutional configuration, 14-role permissions matrix, financial period lock, and immutable audit log"
@@ -1493,7 +1493,7 @@ export function SettingsView({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {activeTab === 'institution' && (
             <form onSubmit={handleSave} className="max-w-3xl space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1552,7 +1552,7 @@ export function SettingsView({
                 Registered Campuses: Main Campus (Uttara), Banani Branch, Girls Wing (Mirpur).
               </div>
 
-              <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-4">
+              <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
                 {saved ? (
                   <span className="text-[12.5px] font-medium text-[#14532D]">
                     Institutional configuration saved &amp; synced with Public Website.
@@ -1608,7 +1608,7 @@ export function SettingsView({
                 </div>
               )}
 
-              <div className="overflow-x-auto">
+              <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -1640,8 +1640,8 @@ export function SettingsView({
           )}
 
           {activeTab === 'governance' && (
-            <div className="space-y-5 max-w-3xl">
-              <div className="p-5 border border-[#E2E8F0] rounded-[8px] flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-4 sm:space-y-5 max-w-3xl">
+              <div className="p-4 sm:p-5 border border-[#E2E8F0] rounded-[8px] flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#14532D]" />
@@ -1676,7 +1676,7 @@ export function SettingsView({
               </div>
 
               {currentUser.role === 'Super Admin' && (
-                <div className="p-5 border border-[#E2E8F0] rounded-[8px] flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 sm:p-5 border border-[#E2E8F0] rounded-[8px] flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h3 className="text-[14px] font-semibold text-[#0F172A]">
                       Reset ERP Operational Store to Seed Baseline
@@ -1695,7 +1695,7 @@ export function SettingsView({
           )}
 
           {activeTab === 'audit' && (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">

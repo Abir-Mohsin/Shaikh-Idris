@@ -148,8 +148,8 @@ export function FinanceLedgerSection({
   };
 
   return (
-    <div className="space-y-6">
-      <Surface className="p-6">
+    <div className="space-y-4 sm:space-y-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Chart of Accounts & General Ledger"
           subtitle="Live account balances derived from opening positions plus posted double-entry vouchers"
@@ -221,7 +221,7 @@ export function FinanceLedgerSection({
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -332,7 +332,7 @@ export function FinanceLedgerSection({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 text-[13px]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3.5 sm:p-4 text-[13px]">
               <div>
                 <div className="text-[11px] text-[#64748B]">Opening Balance</div>
                 <div className="font-semibold text-[#0F172A] tabular-nums mt-0.5">
@@ -359,7 +359,7 @@ export function FinanceLedgerSection({
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -595,8 +595,8 @@ export function FinanceCashBankPayrollSection({
   const pendingStaffCount = staff.filter((s) => s.payrollStatus === 'Pending').length;
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Total Liquid Cash & Bank"
           value={formatBDT(totalCashAndBank)}
@@ -617,7 +617,7 @@ export function FinanceCashBankPayrollSection({
       </div>
 
       {/* Cash & Islamic Bank Register */}
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Cash Book & Islamic Bank Treasury Register"
           subtitle="Live reconciled balances with period inflow/outflow and contra treasury transfers"
@@ -630,7 +630,7 @@ export function FinanceCashBankPayrollSection({
           }
         />
 
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
@@ -675,19 +675,19 @@ export function FinanceCashBankPayrollSection({
       </Surface>
 
       {/* Staff Payroll Disbursement & Salary Vouchers */}
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Payroll Disbursement & Salary Vouchers (SV)"
           subtitle="Disbursing salary automatically posts a double-entry SV voucher (DR 5101 / CR Cash or Bank)"
           action={
             canTransact ? (
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <span className="text-[12px] text-[#64748B] whitespace-nowrap">Pay From:</span>
                 <select
                   aria-label="Payroll Payment Account"
                   value={salaryPaymentMode}
                   onChange={(e) => setSalaryPaymentMode(e.target.value as PaymentMode)}
-                  className={`${inputClassName} py-1.5 w-52`}
+                  className={`${inputClassName} py-1.5 flex-1 sm:flex-none sm:w-52`}
                 >
                   <option value="Islami Bank">1102 — Islami Bank Main</option>
                   <option value="Cash">1101 — Cash in Hand</option>
@@ -728,7 +728,7 @@ export function FinanceCashBankPayrollSection({
           </div>
         </div>
 
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">

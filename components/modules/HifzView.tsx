@@ -86,8 +86,8 @@ export function HifzView({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           title="Tracked Hifz & Nazera Students"
           value={hifzStudents.length.toString()}
@@ -107,7 +107,7 @@ export function HifzView({
       </div>
 
       {/* Para Progress Roster */}
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Hifz-ul-Quran Memorization Progress"
           subtitle="Para / Juz completion tracker synchronized with Student 360° & Guardian Portal"
@@ -120,7 +120,7 @@ export function HifzView({
             ) : undefined
           }
         />
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="mt-4 sm:mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {hifzStudents.length === 0 ? (
             <div className="md:col-span-2 lg:col-span-3">
               <EmptyState
@@ -169,12 +169,12 @@ export function HifzView({
       </Surface>
 
       {/* Daily Sabaq, Sabqi, Manzil Table */}
-      <Surface className="p-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Daily Sabaq, Sabqi & Manzil Register"
           subtitle="Ustadh oral hearing records with Tajweed fluency ratings"
         />
-        <div className="mt-5">
+        <div className="mt-4 sm:mt-5">
           {visibleRecords.length === 0 ? (
             <EmptyState
               icon={BookOpenCheck}
@@ -182,7 +182,7 @@ export function HifzView({
               description="Log daily Sabaq, Sabqi, and Manzil milestones to track memorization progress."
             />
           ) : (
-            <div className="overflow-x-auto">
+            <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">

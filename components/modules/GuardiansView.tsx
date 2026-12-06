@@ -76,8 +76,8 @@ export function GuardiansView({
   };
 
   return (
-    <div className="space-y-6">
-      <Surface className="p-6">
+    <div className="space-y-4 sm:space-y-6">
+      <Surface className="p-4 sm:p-6">
         <SectionHeader
           title="Guardians & Family Directory"
           subtitle="Verified parent/guardian contacts linked 1-to-many with Student 360° profiles"
@@ -99,7 +99,7 @@ export function GuardiansView({
           />
         </div>
 
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
